@@ -57,25 +57,28 @@ Build my personal interactive, Spotify/YouTube-style 2026 Gemini Wrapped as a si
 
 NON-NEGOTIABLE RULES:
 1. 100% Grounded & Public-Safe: Use ONLY verified facts, milestones, music taste, inside jokes, study/work arcs, hobbies, and projects from my history. NEVER invent numbers, fake stats, or expose anything private/sensitive.
-2. Authentic Life + Craft Balance (Variable 10–15 Slides): Blend personal life, music taste, inside jokes, study/work arcs, and standout projects so it feels warm and human—never like a dry resume. Include:
+2. Style & Visual Reference (Inspiration ONLY — NEVER 1:1 Copy):
+   - You may reference https://gemini-wrapped-2026.vercel.app/aman/aman_banik_2026_wrapped.html strictly for aesthetic polish, background depth, and interactive craft (subtle architectural grid backdrop, giant outlined "2026" desktop watermark, per-slide shifting radial ambient auras, bold display sans + italic serif + monospace typography contrast, and tactile cards).
+   - STRICT ANTI-CLONE RULE: Do NOT build a 1:1 copy. Never reuse that reference's exact color palette, slide sequence, topics, badges, widgets, or any personal content/lore from it. Invent a fresh persona-coded color system, custom visual mood, and interactive mechanics tailored uniquely to MY 2026 year.
+3. Authentic Narrative (10–15 Slides): Blend personal life, music taste, inside jokes, study/work arcs, and standout projects so it feels warm and human—never like a dry resume.
+   Adapt the slide flow and interactive toys to fit my actual year (mixing visual storytelling with 3–4 bespoke tactile moments), covering beats like:
    - Hero Intro + Animated Year Momentum Curve (clickable milestones)
    - Soundtrack & Vibe (my real top tracks/artists + live audio visualizer)
-   - Personality DNA (2x2 Neo-Bento trait matrix with tap-to-inspect details)
+   - Personality DNA (high-contrast Neo-Bento trait matrix with tap-to-inspect details)
    - Plot of the Year Centerpiece (interactive multi-step highlight of my biggest arc)
-   - Core Memory / Plot Twist (metallic scratch-off canvas reveal + custom interactive trigger)
-   - 3D Flip Cards for standout builds/chapters + a live interactive Canvas sandbox themed to my interests
+   - Core Memory / Plot Twist (metallic scratch-off canvas reveal + custom interactive trigger suited to the memory)
+   - 3D Flip Cards for standout builds/chapters + a live interactive Canvas sandbox themed specifically to MY interests
    - Off-Duty vs. Locked-In Duality Slider (smoothly blending personal life & focus mode)
-   - Collector's Vault (4–5 sculpted inline SVG badges; ZERO OS emojis anywhere)
+   - Collector's Vault (4–5 original sculpted inline SVG badges; ZERO OS emojis anywhere)
    - Serrated Tap-to-Stamp Thermal Receipt logging my year chronologically with multiply ink stamps
    - Next-Chapter Ambitions Quest Board (clickable targets without rigid year lock-ins)
-   - Multi-Format Share Studio: 3 card styles (Bento, Poster, OG Glass) × 4 colorways + Save Image modal exporting crisp high-DPI PNGs in Story (9:16), Feed (4:5), and Wide (4:3 with architectural "2026" backdrop), plus a mobile long-press preview modal.
-3. Persona-Coded Design & Anti-Clipping Polish:
-   - Derive a signature Neo-Bento color palette, typography pairing, and archetype title from my actual persona.
-   - Add a giant outlined architectural "2026" watermark on wide desktop viewports (>= 720px) behind the centered 9:16 story shell, with external desktop ← / → arrows.
+   - Multi-Format Share Studio: 3 distinct card styles (Bento, Poster, OG Glass) × 4 persona colorways + Save Image modal exporting crisp high-DPI PNGs in Story (9:16), Feed (4:5), and Wide (4:3 with architectural "2026" backdrop), plus a mobile long-press preview modal.
+4. Responsive Architecture & Anti-Clipping Polish:
+   - Center the 9:16 story player on desktop with external ← / → arrows, a subtle grid background, per-slide shifting ambient auras, and a giant outlined architectural "2026" watermark on wide viewports (>= 720px).
    - Enforce a mobile top-left safe zone (padding-left: 60px on <= 540px), white-space: nowrap on all pills/badges, and an auto-fitting drawFittedText() helper on all PNG exports so zero text ever clips.
-4. Connected Web Audio Engine (Zero External URLs):
+5. Connected Web Audio Engine (Zero External URLs):
    - Synthesize 3–5 seamless procedural ambient/lo-fi/synth tracks via Web Audio API (with stereo reverb/delay + optional local MP3 upload) plus subtle UI chimes and stamp thuds. Start playback cleanly on the first "Start Experience" tap.
-5. Bulletproof Execution:
+6. Bulletproof Execution:
    - Single runnable HTML file for Gemini Canvas Preview, zero alert()/confirm(), full tap/swipe/keyboard navigation, and clean window.onload initialization.
 ```
 
@@ -89,17 +92,17 @@ NON-NEGOTIABLE RULES:
 
 ```text
 [STEP 1 OF 2 — MEMORY AUDIT & STORY BLUEPRINT]
-Before writing any code, audit my 2026 conversation history and memory (100% grounded, ZERO fabricated stats, ZERO private/sensitive details) and draft my personalized 2026 Wrapped Blueprint (10–12 slides).
+Before writing any code, audit my 2026 conversation history and memory (100% grounded, ZERO fabricated stats, ZERO private/sensitive details) and draft my original, personalized 2026 Wrapped Blueprint (10–12 slides).
 
-Output a concise, structured plan covering:
-1. My 2026 Persona Archetype title + a custom 4-color Neo-Bento hex palette matching my vibe.
+Output a concise, structured plan tailored uniquely to me (no generic templates):
+1. My 2026 Persona Archetype title + an original 4-color Neo-Bento hex palette & typography mood matching my vibe.
 2. My Year Momentum Arc (3 chronological milestones).
 3. My Soundtrack & Vibe (real tracks/artists or listening moods).
 4. Personality DNA (4 sharp traits).
-5. Plot of the Year (my biggest arc broken into 4 stages) & Core Memory / Plot Twist (for a scratch-off reveal).
-6. 3 Standout Chapters (for 3D flip cards) + an interactive Canvas toy theme suited to my interests.
+5. Plot of the Year (my biggest arc broken into 4 stages) & Core Memory / Plot Twist (for a scratch-off reveal + custom interactive trigger).
+6. 3 Standout Chapters (for 3D flip cards) + a bespoke interactive Canvas toy theme suited specifically to my interests.
 7. Off-Duty vs. Locked-In Duality items (4 each).
-8. 4–5 Collector's Vault Badge concepts + 8–10 chronological Thermal Receipt lines.
+8. 4–5 original Collector's Vault Badge concepts + 8–10 chronological Thermal Receipt lines.
 9. 4–6 Next-Chapter Ambitions.
 
 Wait for my reply before generating code.
@@ -114,10 +117,14 @@ Wait for my reply before generating code.
 [STEP 2 OF 2 — BUILD THE INTERACTIVE 9:16 WRAPPED IN CANVAS]
 Using the exact Blueprint above, generate a single self-contained runnable HTML file in Gemini Canvas (HTML + Tailwind CDN + Google Fonts + inline JS).
 
+STYLE REFERENCE (INSPIRATION ONLY — DO NOT 1:1 COPY):
+- You may reference https://gemini-wrapped-2026.vercel.app/aman/aman_banik_2026_wrapped.html strictly for visual polish, background depth (subtle architectural grid, giant outlined "2026" desktop watermark, per-slide shifting ambient auras), and tactile craft.
+- NEVER clone it 1:1 and NEVER reuse its colors, slide themes, or personal details—style everything exclusively from MY Blueprint above.
+
 ENGINEERING SPEC:
-- Vertical 9:16 Story Player centered on desktop with an architectural outlined "2026" watermark on wide screens (>= 720px), segmented top progress bars, mobile top-left safe zone (padding-left: 60px on <= 540px), and tap/swipe/keyboard (←, →, Space) navigation.
+- Vertical 9:16 Story Player centered on desktop with external ← / → arrows, architectural outlined "2026" watermark on wide screens (>= 720px), segmented top progress bars, mobile top-left safe zone (padding-left: 60px on <= 540px), and tap/swipe/keyboard (←, →, Space) navigation.
 - Zero OS emojis anywhere — use crisp inline SVG icons and sculpted SVG badges.
-- Include tactile interactivity: clickable momentum arc, metallic scratch-off reveal canvas, 3D flip cards, interactive canvas toy, duality range slider, and a serrated tap-to-stamp thermal receipt.
+- Include tactile interactivity adapted to my Blueprint: clickable momentum arc, metallic scratch-off reveal canvas, 3D flip cards, bespoke interactive canvas toy, duality range slider, and a serrated tap-to-stamp thermal receipt.
 - Synthesize 2 clean procedural Web Audio ambient tracks (Lo-Fi & Synth) + subtle UI chimes via Web Audio API (no external audio URLs), starting cleanly on the "Start Experience" tap.
 - Final Share Studio slide: high-DPI HTML5 Canvas PNG export (Story 9:16 & Feed 4:5) with a strict drawFittedText() helper so zero text ever clips, plus a mobile long-press preview image modal.
 - Zero alert()/confirm() calls, zero placeholders, and clean window.onload initialization.
