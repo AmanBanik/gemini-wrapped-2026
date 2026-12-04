@@ -1,0 +1,3309 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aman Banik — 2026 Wrapped</title>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#131318',
+            limeSignal: '#C6FF00',
+            apexOrange: '#FF5C1A',
+            cobaltElec: '#2D5BFF',
+            softLav: '#C4B5FD',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #070709;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Subtle architectural grid behind the desktop frame */
+    .desktop-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Wide Desktop Architectural Outlined "2026" Watermark */
+    .bg-watermark-2026 {
+      display: none;
+    }
+    @media (min-width: 720px) {
+      .bg-watermark-2026 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+      .bg-watermark-2026 span {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: clamp(220px, 31vw, 520px);
+        line-height: 0.85;
+        letter-spacing: -0.06em;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.08);
+        white-space: nowrap;
+        transform: translateY(-2%);
+      }
+    }
+
+    /* Centered 9:16 Phone Story Shell */
+    .story-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      max-width: 100%;
+      background-color: #09090B;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 541px) {
+      .story-shell {
+        width: min(420px, calc(94dvh * 9 / 16));
+        height: min(860px, 94dvh);
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      }
+    }
+
+    /* Mobile Top-Left Safe Zone (prevents overlap with floating preview X button) */
+    @media (max-width: 540px) {
+      .hud-header-bar {
+        padding-left: 60px !important;
+      }
+    }
+
+    /* Ambient aura glow inside shell */
+    #ambient-aura {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.92;
+    }
+
+    /* Non-wrapping crisp pills */
+    .nowrap-pill {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Slide transitions & staggered entrance */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 86px 20px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      overflow: hidden;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide .stagger {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .stagger { opacity: 1; transform: translateY(0); }
+    .slide.active .stagger-1 { transition-delay: 0.04s; }
+    .slide.active .stagger-2 { transition-delay: 0.10s; }
+    .slide.active .stagger-3 { transition-delay: 0.16s; }
+    .slide.active .stagger-4 { transition-delay: 0.22s; }
+    .slide.active .stagger-5 { transition-delay: 0.28s; }
+
+    /* Vinyl Spin & Spatial Glow (Slide 03) */
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: vinylSpin 7.5s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+    .vinyl-spatial-glow {
+      box-shadow: 0 0 46px rgba(198, 255, 0, 0.55), 0 0 18px rgba(196, 181, 253, 0.45) !important;
+      border-color: rgba(198, 255, 0, 0.78) !important;
+    }
+
+    /* Trait Card Active Ring (Slide 04) */
+    .trait-card.selected-trait {
+      outline: 2.5px solid #FFFFFF;
+      outline-offset: 2px;
+      transform: translateY(-2px);
+    }
+
+    /* SIH Verification Pulse (Slide 05) */
+    .sih-stage {
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.22s ease;
+    }
+    .sih-stage.active-pulse {
+      border-color: #C6FF00;
+      background-color: rgba(198, 255, 0, 0.11);
+      transform: translateX(3px);
+    }
+
+    /* GT 650 Load Micro-Vibration & LED Tachometer (Slide 06) */
+    @keyframes engineVibe {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1px, 0.8px); }
+      50% { transform: translate(1px, -0.8px); }
+      75% { transform: translate(-0.8px, -0.6px); }
+    }
+    .gt-vibrating {
+      animation: engineVibe 0.08s linear infinite;
+    }
+    .rpm-seg {
+      height: 7px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background-color 0.06s linear, box-shadow 0.06s linear;
+    }
+
+    /* 3D Flip Cards (Slide 07) */
+    .flip-scene {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Duality Range Slider (Slide 09) */
+    input[type="range"].duality-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF5C1A 0%, #C4B5FD 50%, #C6FF00 100%);
+      outline: none;
+    }
+    input[type="range"].duality-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #09090B;
+      box-shadow: 0 0 18px rgba(198, 255, 0, 0.5);
+      cursor: pointer;
+    }
+    input[type="range"].duality-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #09090B;
+      box-shadow: 0 0 18px rgba(198, 255, 0, 0.5);
+      cursor: pointer;
+    }
+
+    /* Badge Vault active state (Slide 10) */
+    .badge-item.active-badge {
+      border-color: #C6FF00;
+      background-color: rgba(198, 255, 0, 0.10);
+      transform: translateY(-2px);
+    }
+
+    /* Serrated Thermal Receipt (Slide 11) */
+    .receipt-paper {
+      position: relative;
+      background: #F7F5EE;
+      color: #18181B;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    }
+    .receipt-paper::before,
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 9px;
+      background-size: 14px 14px;
+      background-repeat: repeat-x;
+    }
+    .receipt-paper::before {
+      top: -8px;
+      background-image: linear-gradient(135deg, transparent 50%, #F7F5EE 50%), linear-gradient(225deg, transparent 50%, #F7F5EE 50%);
+      background-position: 0 0;
+    }
+    .receipt-paper::after {
+      bottom: -8px;
+      background-image: linear-gradient(45deg, transparent 50%, #F7F5EE 50%), linear-gradient(315deg, transparent 50%, #F7F5EE 50%);
+      background-position: 0 0;
+    }
+
+    /* Stamp animation */
+    @keyframes stampDrop {
+      0% { transform: scale(1.65) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(0.95) rotate(-9deg); opacity: 0.92; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 0.88; }
+    }
+    .receipt-stamp {
+      mix-blend-mode: multiply;
+      transform: rotate(-10deg);
+    }
+    .receipt-stamp.popping {
+      animation: stampDrop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Ambition Quest Tiles (Slide 12) */
+    .ambition-tile {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ambition-tile.locked-in {
+      border-color: rgba(198, 255, 0, 0.65);
+      background-color: rgba(198, 255, 0, 0.08);
+    }
+    .ambition-tile.locked-in .ambition-check {
+      background-color: #C6FF00;
+      color: #09090B;
+      border-color: #C6FF00;
+    }
+
+    /* Toast notification */
+    #toast-box {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Scrollbar hide utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="desktop-grid-bg flex items-center justify-center relative">
+  <!-- Giant Wide-Desktop Architectural Outlined "2026" Watermark -->
+  <div class="bg-watermark-2026" aria-hidden="true">
+    <span>2026</span>
+  </div>
+
+  <!-- External Desktop Left Arrow -->
+  <button id="desktop-prev" type="button" aria-label="Previous slide"
+          class="hidden md:flex fixed left-6 lg:left-12 z-20 w-12 h-12 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 items-center justify-center text-zinc-200 backdrop-blur-md transition active:scale-95">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+
+  <!-- External Desktop Right Arrow -->
+  <button id="desktop-next" type="button" aria-label="Next slide"
+          class="hidden md:flex fixed right-6 lg:right-12 z-20 w-12 h-12 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 items-center justify-center text-zinc-200 backdrop-blur-md transition active:scale-95">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+
+  <!-- Main 9:16 Vertical Story Player -->
+  <main id="story-shell" class="story-shell">
+    <!-- Reactive Ambient Aura -->
+    <div id="ambient-aura"></div>
+
+    <!-- Top Progress Bars + HUD Header -->
+    <header class="relative z-30 pt-3 px-4 flex flex-col gap-2.5 shrink-0">
+      <!-- 13 Segmented Progress Bars -->
+      <div id="progress-container" class="grid grid-cols-13 gap-1 w-full" style="grid-template-columns: repeat(13, minmax(0, 1fr));"></div>
+
+      <!-- HUD Bar (with Mobile Safe-Zone left padding) -->
+      <div class="hud-header-bar flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-limeSignal shrink-0 shadow-[0_0_8px_#C6FF00]"></span>
+          <span class="font-mono text-[10px] font-bold tracking-wider text-zinc-200 truncate">AMAN BANIK // 2026</span>
+          <span id="slide-counter" class="nowrap-pill px-1.5 py-0.5 rounded bg-white/10 font-mono text-[9.5px] text-zinc-300">01/13</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="hud-audio-btn" type="button" data-interactive="true"
+                  class="nowrap-pill px-2.5 py-1 rounded-full bg-surface/90 border border-white/15 hover:border-limeSignal/60 font-mono text-[9.5px] font-bold text-limeSignal flex items-center gap-1.5 transition">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 14v-4"/><path d="M9 18V6"/><path d="M14 15V9"/><path d="M19 13v-2"/></svg>
+            <span id="hud-audio-label">MUTE</span>
+          </button>
+
+          <button id="hud-play-btn" type="button" data-interactive="true" aria-label="Toggle auto-play"
+                  class="w-7 h-7 rounded-full bg-surface/90 border border-white/15 hover:border-white/35 flex items-center justify-center text-zinc-200 transition">
+            <svg id="icon-play" class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="icon-pause" class="w-3 h-3 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hidden Local Audio File Input -->
+    <input id="mp3-input" type="file" accept="audio/*" class="hidden" />
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 01: HERO INTRO                                                -->
+    <!-- ================================================================== -->
+    <section class="slide active" data-slide="0">
+      <canvas id="hero-star-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="relative z-10 flex flex-col justify-between h-full">
+        <div class="stagger stagger-1">
+          <span class="nowrap-pill inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-white/15 font-mono text-[9.5px] tracking-[0.18em] text-zinc-200 uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-limeSignal shadow-[0_0_8px_#C6FF00]"></span>
+            JAN – DEC 2026 • FULL EDITION
+          </span>
+        </div>
+
+        <div class="my-auto space-y-4">
+          <p class="stagger stagger-1 font-mono text-[11px] tracking-[0.26em] text-zinc-400 uppercase">AMAN BANIK</p>
+          <h1 class="stagger stagger-2 font-display font-bold text-[clamp(44px,12vw,58px)] leading-[0.92] tracking-tight text-white">
+            2026<br />
+            <span class="font-serif italic font-normal text-limeSignal">Wrapped.</span>
+          </h1>
+          <p class="stagger stagger-3 text-[13px] text-zinc-300 leading-relaxed max-w-[300px]">
+            12 months of Sem 2 to Sem 3 lock-in, SIH sprints, CUDA kernels, lossless IEM loops, and one 648cc debut.
+          </p>
+
+          <div class="stagger stagger-4 pt-2" data-interactive="true">
+            <button id="start-btn" type="button" data-interactive="true"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-limeSignal text-obsidian font-display font-bold text-sm flex items-center justify-between shadow-[0_14px_34px_rgba(198,255,0,0.2)] active:scale-[0.98] transition">
+              <span class="tracking-wide">START EXPERIENCE</span>
+              <span class="w-8 h-8 rounded-full bg-obsidian text-limeSignal flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+            <p class="mt-2.5 text-center font-mono text-[9.5px] text-zinc-400">
+              Tap edges, swipe, or use ← / → • Audio starts on tap
+            </p>
+          </div>
+        </div>
+
+        <div class="stagger stagger-5 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-[9.5px] text-zinc-400">
+          <span>RUNTIME: ~2 MIN</span>
+          <span class="text-limeSignal/90">100% PUBLIC-SAFE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 02: COLLEGE LOCK-IN ARC (SEM 2 -> SUMMER -> SEM 3)            -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="1">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">02 • COLLEGE ARC</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+            Lock-in <span class="font-serif italic font-normal text-limeSignal">trajectory.</span>
+          </h2>
+          <p class="stagger stagger-2 mt-1 text-xs text-zinc-400">Tap each checkpoint along the 2026 curve.</p>
+        </div>
+
+        <!-- Animated Momentum Curve SVG -->
+        <div class="stagger stagger-3 rounded-3xl bg-surface/90 border border-white/12 p-4 my-auto" data-interactive="true">
+          <svg viewBox="0 0 320 130" class="w-full h-auto overflow-visible">
+            <defs>
+              <linearGradient id="arcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2D5BFF" />
+                <stop offset="50%" stop-color="#FF5C1A" />
+                <stop offset="100%" stop-color="#C6FF00" />
+              </linearGradient>
+              <filter id="dotGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Subtle horizontal guide lines -->
+            <line x1="16" y1="98" x2="304" y2="98" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+            <line x1="16" y1="60" x2="304" y2="60" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+            <line x1="16" y1="24" x2="304" y2="24" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4" />
+
+            <!-- Bezier Trajectory -->
+            <path id="arc-path" d="M 28 96 C 102 96, 126 56, 162 52 C 198 48, 224 22, 292 22"
+                  fill="none" stroke="url(#arcGrad)" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Clickable Milestone Nodes -->
+            <circle class="arc-node-dot cursor-pointer" data-arc="0" cx="28" cy="96" r="10" fill="#131318" stroke="#2D5BFF" stroke-width="2.5" />
+            <circle class="arc-node-dot cursor-pointer" data-arc="1" cx="162" cy="52" r="10" fill="#131318" stroke="#FF5C1A" stroke-width="2.5" />
+            <circle class="arc-node-dot cursor-pointer" data-arc="2" cx="292" cy="22" r="10" fill="#131318" stroke="#C6FF00" stroke-width="2.5" />
+
+            <!-- Labels -->
+            <text x="28" y="120" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="9" font-weight="700">SEM 2</text>
+            <text x="162" y="120" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="9" font-weight="700">SUMMER</text>
+            <text x="292" y="120" text-anchor="middle" fill="#C6FF00" font-family="JetBrains Mono" font-size="9" font-weight="700">SEM 3</text>
+
+            <!-- Active Animated Dot -->
+            <circle id="arc-dot" cx="28" cy="96" r="6.5" fill="#FFFFFF" stroke="#09090B" stroke-width="2" filter="url(#dotGlow)" />
+          </svg>
+
+          <!-- 3 Era Switcher Pills -->
+          <div class="grid grid-cols-3 gap-1.5 mt-3">
+            <button type="button" data-arc="0" data-interactive="true" class="arc-btn nowrap-pill py-1.5 px-2 rounded-xl font-mono text-[10px] font-bold bg-cobaltElec text-white transition">SEM 2</button>
+            <button type="button" data-arc="1" data-interactive="true" class="arc-btn nowrap-pill py-1.5 px-2 rounded-xl font-mono text-[10px] font-bold bg-white/8 text-zinc-300 transition">SUMMER</button>
+            <button type="button" data-arc="2" data-interactive="true" class="arc-btn nowrap-pill py-1.5 px-2 rounded-xl font-mono text-[10px] font-bold bg-white/8 text-zinc-300 transition">SEM 3 DONE</button>
+          </div>
+        </div>
+
+        <!-- Milestone Story Card -->
+        <div class="stagger stagger-4 rounded-2xl bg-surface/95 border border-white/12 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="arc-era-label" class="font-mono text-[9.5px] font-bold text-blue-400 tracking-wider uppercase truncate">SPRING 2026 • BE / IP / PHY / CHEM</span>
+            <span id="arc-tag" class="nowrap-pill px-2 py-0.5 rounded-lg bg-white/10 font-mono text-[9px] font-bold text-zinc-200">SEM 2</span>
+          </div>
+          <p id="arc-body" class="text-[12.5px] text-zinc-200 leading-relaxed">
+            Basic Electronics, IP, Physics &amp; Chem — spotlight on BE and the iconic Sec C "Cheetos" encounter (first 1st-year batch at NIT).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 03: SOUNDTRACK & VIBE (5 AMBIENT TRACKS + REAL ROTATION)      -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="2">
+      <div class="flex flex-col justify-between h-full">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">03 • SOUNDTRACK &amp; VIBE</p>
+            <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(24px,6.8vw,30px)] leading-tight text-white">
+              On repeat in <span class="font-serif italic font-normal text-softLav">2026.</span>
+            </h2>
+          </div>
+          <button id="mp3-upload-btn" type="button" data-interactive="true"
+                  class="stagger stagger-2 nowrap-pill mt-1 px-2.5 py-1.5 rounded-xl bg-surface border border-white/15 hover:border-limeSignal/60 font-mono text-[9.5px] text-zinc-200 transition">
+            + My MP3
+          </button>
+        </div>
+
+        <!-- 5 Compact Non-Clipping Ambient Synth Track Pills -->
+        <div class="stagger stagger-2 grid grid-cols-5 gap-1 mt-1.5" data-interactive="true">
+          <button type="button" data-track="lofi" data-interactive="true" class="track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-white/8 text-zinc-300 text-center transition">LO-FI</button>
+          <button type="button" data-track="space" data-interactive="true" class="track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-white/8 text-zinc-300 text-center transition">SPACE</button>
+          <button type="button" data-track="synth" data-interactive="true" class="track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-white/8 text-zinc-300 text-center transition">SYNTH</button>
+          <button type="button" data-track="aether" data-interactive="true" class="track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-white/8 text-zinc-300 text-center transition">AETHER</button>
+          <button type="button" data-track="pulse" data-interactive="true" class="track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-white/8 text-zinc-300 text-center transition">PULSE</button>
+        </div>
+
+        <!-- Spinning Vinyl + Live Audio Visualizer -->
+        <div class="stagger stagger-3 flex flex-col items-center gap-3 my-auto">
+          <div id="vinyl-disc" class="vinyl-spinning vinyl-paused w-28 h-28 rounded-full border-2 border-white/15 flex items-center justify-center shadow-[0_12px_36px_rgba(0,0,0,0.75)] transition-all"
+               style="background: radial-gradient(circle, #09090B 16%, #1f2230 18%, #101218 28%, #1d202b 38%, #0d0f14 52%, #1d2233 66%, #0b0d12 82%, #1b1e29 100%);">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: conic-gradient(from 40deg, #C6FF00, #C4B5FD, #2D5BFF, #C6FF00);">
+              <div class="w-3 h-3 rounded-full bg-obsidian border border-white/20"></div>
+            </div>
+          </div>
+          <canvas id="audio-viz-canvas" class="w-full h-11 block"></canvas>
+        </div>
+
+        <!-- 2x2 Real Music Rotation Grid -->
+        <div class="stagger stagger-4 space-y-2" data-interactive="true">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-music="0" data-interactive="true" class="music-tab p-2 rounded-xl bg-limeSignal text-obsidian text-left transition">
+              <p class="font-display font-bold text-[11px] leading-tight truncate">Kalyani (Remix)</p>
+              <p class="font-mono text-[8.5px] opacity-80 truncate">Top Repeat</p>
+            </button>
+            <button type="button" data-music="1" data-interactive="true" class="music-tab p-2 rounded-xl bg-surface border border-white/12 text-zinc-200 text-left transition">
+              <p class="font-display font-bold text-[11px] leading-tight truncate">Aditya Rikhari</p>
+              <p class="font-mono text-[8.5px] opacity-70 truncate">Promise • Fav Artist</p>
+            </button>
+            <button type="button" data-music="2" data-interactive="true" class="music-tab p-2 rounded-xl bg-surface border border-white/12 text-zinc-200 text-left transition">
+              <p class="font-display font-bold text-[11px] leading-tight truncate">Judai &amp; Phonk</p>
+              <p class="font-mono text-[8.5px] opacity-70 truncate">Sem 2 Sprints</p>
+            </button>
+            <button type="button" data-music="3" data-interactive="true" class="music-tab p-2 rounded-xl bg-surface border border-white/12 text-zinc-200 text-left transition">
+              <p class="font-display font-bold text-[11px] leading-tight truncate">Ashke (New)</p>
+              <p class="font-mono text-[8.5px] opacity-70 truncate">Fresh Rotation</p>
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-surface/95 border border-white/12 p-3">
+            <p id="music-title" class="font-display font-bold text-xs text-white">Kalyani (Remix) • Top Repeat</p>
+            <p id="music-desc" class="mt-0.5 text-[11px] text-zinc-400 leading-snug">Personal favorite track of 2026 — instant flow lock on wired IEMs.</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <button id="spatial-btn" type="button" data-interactive="true"
+                    class="nowrap-pill px-3 py-1.5 rounded-full bg-surface border border-white/15 font-mono text-[9px] text-zinc-200 transition">
+              Spatial / Lossless: OFF
+            </button>
+            <button id="concert-pill" type="button" data-interactive="true"
+                    class="nowrap-pill px-2.5 py-1.5 rounded-full bg-white/6 hover:bg-white/12 border border-white/10 font-mono text-[9px] text-zinc-300 transition">
+              + Live campus concert (Mar)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 04: PERSONALITY DNA (2x2 NEO-BENTO TRAIT MATRIX)              -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="3">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">04 • PERSONALITY DNA</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+            How you <span class="font-serif italic font-normal text-limeSignal">operate.</span>
+          </h2>
+          <p class="stagger stagger-2 mt-1 text-xs text-zinc-400">Tap any tile to unpack the trait.</p>
+        </div>
+
+        <!-- 2x2 High-Contrast Neo-Bento Grid -->
+        <div class="stagger stagger-3 grid grid-cols-2 gap-2.5 my-auto" data-interactive="true">
+          <button type="button" data-trait="0" data-interactive="true"
+                  class="trait-card selected-trait p-4 rounded-3xl bg-limeSignal text-obsidian text-left flex flex-col justify-between min-h-[126px] transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <div>
+              <p class="font-display font-bold text-[15px] leading-tight">Zero-Hype Builder</p>
+              <p class="font-mono text-[9px] font-bold opacity-75 mt-1">CRAFT &gt; BUZZWORDS</p>
+            </div>
+          </button>
+
+          <button type="button" data-trait="1" data-interactive="true"
+                  class="trait-card p-4 rounded-3xl bg-apexOrange text-obsidian text-left flex flex-col justify-between min-h-[126px] transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+            <div>
+              <p class="font-display font-bold text-[15px] leading-tight">Lossless Purist</p>
+              <p class="font-mono text-[9px] font-bold opacity-75 mt-1">WIRED IEMS • DTS:X</p>
+            </div>
+          </button>
+
+          <button type="button" data-trait="2" data-interactive="true"
+                  class="trait-card p-4 rounded-3xl bg-softLav text-obsidian text-left flex flex-col justify-between min-h-[126px] transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4"/><path d="M17.5 10v4"/></svg>
+            <div>
+              <p class="font-display font-bold text-[15px] leading-tight">Visual Thinker</p>
+              <p class="font-mono text-[9px] font-bold opacity-75 mt-1">DIAGRAMS &amp; SYSTEMS</p>
+            </div>
+          </button>
+
+          <button type="button" data-trait="3" data-interactive="true"
+                  class="trait-card p-4 rounded-3xl bg-cobaltElec text-white text-left flex flex-col justify-between min-h-[126px] transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <div>
+              <p class="font-display font-bold text-[15px] leading-tight">Midnight Sprinter</p>
+              <p class="font-mono text-[9px] font-bold opacity-80 mt-1">PITCH &amp; TERMINAL</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Trait Detail Readout -->
+        <div class="stagger stagger-4 rounded-2xl bg-surface/95 border border-white/12 p-4">
+          <p id="trait-detail" class="text-[12px] text-zinc-200 leading-relaxed">
+            <span class="text-limeSignal font-semibold">Zero-Hype Builder:</span> Skipped inflated buzzwords to hit 71% Precision@100 with clean feature engineering and bare-metal latency benches.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 05: PLOT OF THE YEAR — SIH 2026 (TEAM 6_BYTES & N.A.K.S.H.A)  -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="4">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">05 • PLOT OF THE YEAR • SIH 2026</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(24px,6.8vw,31px)] leading-[1.08] text-white">
+            Team <span class="font-serif italic font-normal text-limeSignal">6_Bytes</span> &amp;<br />N.A.K.S.H.A
+          </h2>
+          <p class="stagger stagger-2 mt-1.5 text-[11.5px] text-zinc-400 leading-snug">
+            High-voltage hackathon sprint building verifiable document intelligence. Tap any stage or run the full pulse.
+          </p>
+        </div>
+
+        <!-- 4 Interactive Verification Pipeline Stages -->
+        <div class="stagger stagger-3 space-y-2 my-auto" data-interactive="true">
+          <button type="button" data-interactive="true" class="sih-stage w-full p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center justify-between gap-2.5 text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-full bg-cobaltElec/20 border border-cobaltElec/60 font-mono text-[10px] font-bold text-blue-300 flex items-center justify-center shrink-0">01</span>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-xs text-white truncate">DIGITIZE &amp; PARSE</p>
+                <p class="text-[10.5px] text-zinc-400 truncate">OCR ingestion &amp; structured extraction</p>
+              </div>
+            </div>
+            <span class="sih-status nowrap-pill font-mono text-[8.5px] text-zinc-400">READY</span>
+          </button>
+
+          <button type="button" data-interactive="true" class="sih-stage w-full p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center justify-between gap-2.5 text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-full bg-softLav/20 border border-softLav/60 font-mono text-[10px] font-bold text-softLav flex items-center justify-center shrink-0">02</span>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-xs text-white truncate">DIGILOCKER API</p>
+                <p class="text-[10.5px] text-zinc-400 truncate">Issuer provenance &amp; identity check</p>
+              </div>
+            </div>
+            <span class="sih-status nowrap-pill font-mono text-[8.5px] text-zinc-400">READY</span>
+          </button>
+
+          <button type="button" data-interactive="true" class="sih-stage w-full p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center justify-between gap-2.5 text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-full bg-apexOrange/20 border border-apexOrange/60 font-mono text-[10px] font-bold text-orange-300 flex items-center justify-center shrink-0">03</span>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-xs text-white truncate">SHA-256 HASH</p>
+                <p class="text-[10.5px] text-zinc-400 truncate">Cryptographic tamper-proof fingerprint</p>
+              </div>
+            </div>
+            <span class="sih-status nowrap-pill font-mono text-[8.5px] text-zinc-400">READY</span>
+          </button>
+
+          <button type="button" data-interactive="true" class="sih-stage w-full p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center justify-between gap-2.5 text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-8 h-8 rounded-full bg-limeSignal/20 border border-limeSignal/60 font-mono text-[10px] font-bold text-limeSignal flex items-center justify-center shrink-0">04</span>
+              <div class="min-w-0">
+                <p class="font-display font-bold text-xs text-white truncate">RAG VERIFY</p>
+                <p class="text-[10.5px] text-zinc-400 truncate">Cross-context audit &amp; confidence score</p>
+              </div>
+            </div>
+            <span class="sih-status nowrap-pill font-mono text-[8.5px] text-zinc-400">READY</span>
+          </button>
+        </div>
+
+        <!-- Trigger Verification Pulse -->
+        <div class="stagger stagger-4 space-y-2" data-interactive="true">
+          <button id="sih-pulse-btn" type="button" data-interactive="true"
+                  class="w-full py-3 rounded-2xl bg-limeSignal hover:bg-[#d4ff33] text-obsidian font-display font-bold text-xs tracking-wide flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(198,255,0,0.22)] active:scale-[0.98] transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>RUN VERIFICATION PULSE</span>
+          </button>
+          <p id="sih-readout" class="text-center font-mono text-[9.5px] text-zinc-400">TEAM 6_BYTES • SMART INDIA HACKATHON 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 06: CORE MEMORY UNLOCKED — GT 650 SCRATCH + 270° TWIN REV     -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="5">
+      <div class="flex flex-col justify-between h-full">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-apexOrange uppercase">06 • CORE MEMORY UNLOCKED</p>
+            <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(25px,6.8vw,31px)] leading-tight text-white">
+              Zero chill <span class="font-serif italic font-normal text-apexOrange">debut.</span>
+            </h2>
+          </div>
+          <button id="scratch-reveal-btn" type="button" data-interactive="true"
+                  class="stagger stagger-2 nowrap-pill mt-1 px-2.5 py-1 rounded-xl bg-surface border border-white/15 hover:border-apexOrange/70 font-mono text-[9.5px] text-zinc-200 transition">
+            Reveal
+          </button>
+        </div>
+
+        <!-- GT 650 Interactive Tachometer + Scratch Foil Card -->
+        <div id="gt-chassis" class="stagger stagger-3 relative rounded-3xl bg-surface/95 border border-white/15 p-4 text-center overflow-hidden my-auto" data-interactive="true">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[8.5px] text-zinc-400">648CC • 270° TWIN</span>
+            <span id="engine-phase-badge" class="nowrap-pill px-2 py-0.5 rounded-full bg-white/10 border border-white/15 font-mono text-[8.5px] font-bold text-zinc-300">IDLE • READY</span>
+          </div>
+
+          <!-- Semi-Circular Tachometer Gauge -->
+          <svg viewBox="0 0 180 100" class="w-40 mx-auto overflow-visible">
+            <path d="M 24 82 A 66 66 0 0 1 156 82" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 24 82 A 66 66 0 0 1 124 26" fill="none" stroke="#C6FF00" stroke-width="10" stroke-linecap="round" />
+            <path d="M 124 26 A 66 66 0 0 1 156 82" fill="none" stroke="#FF5C1A" stroke-width="10" stroke-linecap="round" />
+            <g id="tacho-needle" transform="rotate(-120 90 82)">
+              <line x1="90" y1="82" x2="90" y2="30" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+            <circle cx="90" cy="82" r="6" fill="#FFFFFF" stroke="#09090B" stroke-width="2" />
+            <text id="rpm-readout" x="90" y="65" text-anchor="middle" fill="#E4E4E7" font-family="JetBrains Mono" font-size="10.5" font-weight="700">1,150 RPM</text>
+          </svg>
+
+          <!-- 18-Segment LED RPM Strip -->
+          <div id="rpm-led-bar" class="grid gap-1 my-2 px-1" style="grid-template-columns: repeat(18, minmax(0, 1fr));"></div>
+
+          <p class="font-mono text-[9.5px] tracking-[0.2em] text-apexOrange font-bold uppercase mt-2">APEX GREY • MAY 2026</p>
+          <h3 class="mt-0.5 font-display font-bold text-[19px] text-white leading-tight">Royal Enfield Continental GT 650</h3>
+          <p class="mt-1 text-[11.5px] text-zinc-300 leading-snug">
+            First motorcycle ride ever. Skipped the starter script completely.
+          </p>
+
+          <!-- Metallic Scratch-Off Canvas Overlay -->
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full cursor-pointer transition-opacity duration-500 touch-none"></canvas>
+        </div>
+
+        <!-- Hold to Rev Throttle Control -->
+        <div class="stagger stagger-4 space-y-1.5" data-interactive="true">
+          <button id="rev-btn" type="button" data-interactive="true"
+                  class="w-full py-3 rounded-2xl bg-apexOrange hover:bg-[#ff7036] text-obsidian font-display font-bold text-xs tracking-wide flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(255,92,26,0.28)] active:scale-[0.98] transition touch-none">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 12 16 8"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            <span id="rev-btn-label">HOLD TO REV 648CC TWIN</span>
+          </button>
+          <p class="text-center font-mono text-[8.5px] text-zinc-400 leading-snug">
+            270° twin thump + primary-gear whistler • Release for overrun burble
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 07: SUMMER OF SHIPPING (3D FLIP CARDS)                        -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="6">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">07 • JUN – SEP 2026</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+            Summer of <span class="font-serif italic font-normal text-limeSignal">shipping.</span>
+          </h2>
+          <p class="stagger stagger-2 mt-1 text-xs text-zinc-400">Tap each card to flip the backstory.</p>
+        </div>
+
+        <div class="stagger stagger-3 space-y-2.5 my-auto" data-interactive="true">
+          <!-- Flip Card 1 -->
+          <div class="flip-scene h-[112px] cursor-pointer" data-flip-card="true" data-interactive="true">
+            <div class="flip-card-inner">
+              <div class="flip-face p-3.5 rounded-2xl bg-surface/95 border border-limeSignal/30 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[9px] text-limeSignal font-bold tracking-wider">CHAPTER 01 • INTERNSHIP</p>
+                  <p class="mt-1 font-display font-bold text-[15px] text-white leading-snug">First ML Internship • FlyRank AI</p>
+                </div>
+                <span class="nowrap-pill px-2.5 py-1 rounded-xl bg-white/8 font-mono text-[9px] text-zinc-300">Flip ↻</span>
+              </div>
+              <div class="flip-face flip-back p-3.5 rounded-2xl bg-limeSignal text-obsidian flex items-center">
+                <p class="text-[11.5px] font-semibold leading-snug">
+                  Skipped neural-network hype to hit 71% Precision@100 across 75,000 pages with clean feature engineering &amp; regularized Random Forests.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 2 -->
+          <div class="flip-scene h-[112px] cursor-pointer" data-flip-card="true" data-interactive="true">
+            <div class="flip-card-inner">
+              <div class="flip-face p-3.5 rounded-2xl bg-surface/95 border border-cobaltElec/40 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[9px] text-blue-400 font-bold tracking-wider">CHAPTER 02 • AGENTIC AI</p>
+                  <p class="mt-1 font-display font-bold text-[15px] text-white leading-snug">Autonomous Sidekicks • Agen V2 &amp; Neko</p>
+                </div>
+                <span class="nowrap-pill px-2.5 py-1 rounded-xl bg-white/8 font-mono text-[9px] text-zinc-300">Flip ↻</span>
+              </div>
+              <div class="flip-face flip-back p-3.5 rounded-2xl bg-cobaltElec text-white flex items-center">
+                <p class="text-[11.5px] font-medium leading-snug">
+                  Evolved from single-turn scripts into decentralized B2B procurement (Neko_Agent) and multi-agent CLI orchestration (Agen V2).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 3 -->
+          <div class="flip-scene h-[112px] cursor-pointer" data-flip-card="true" data-interactive="true">
+            <div class="flip-card-inner">
+              <div class="flip-face p-3.5 rounded-2xl bg-surface/95 border border-softLav/40 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[9px] text-softLav font-bold tracking-wider">CHAPTER 03 • GPU &amp; SYSTEMS</p>
+                  <p class="mt-1 font-display font-bold text-[15px] text-white leading-snug">CUDA Lab • Raw C++ &amp; Python</p>
+                </div>
+                <span class="nowrap-pill px-2.5 py-1 rounded-xl bg-white/8 font-mono text-[9px] text-zinc-300">Flip ↻</span>
+              </div>
+              <div class="flip-face flip-back p-3.5 rounded-2xl bg-softLav text-obsidian flex items-center">
+                <p class="text-[11.5px] font-semibold leading-snug">
+                  Hands-on CUDA experiments across raw C++ kernels &amp; Python frameworks, plus bare-metal pointer-chasing latency down to 19.21 ns/op.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="stagger stagger-4 text-center font-mono text-[9px] tracking-[0.18em] text-zinc-400 uppercase">
+          TAP ANY CARD TO REVEAL THE BACKSTORY
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 08: GRAVITY & WAVES (GARGANTUA + WHISTLER x FOURIER FFT)      -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="7">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">08 • PHYSICS &amp; SIGNALS</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+            Gravity &amp; <span class="font-serif italic font-normal text-limeSignal">Waves.</span>
+          </h2>
+        </div>
+
+        <!-- Live Interactive Canvas Stage -->
+        <div class="stagger stagger-3 relative flex-1 my-3 rounded-3xl bg-[#050609] border border-white/12 overflow-hidden min-h-[240px]" data-interactive="true">
+          <canvas id="cosmic-canvas" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+          <span id="fft-badge" class="hidden pointer-events-none absolute top-3 right-3 px-2 py-0.5 rounded-lg bg-cobaltElec/80 font-mono text-[8.5px] font-bold text-white">
+            x(t) ⇄ |F(ω)| LIVE
+          </span>
+        </div>
+
+        <!-- Mode Toggle & Explanation -->
+        <div class="stagger stagger-4 space-y-2" data-interactive="true">
+          <div class="inline-flex p-1 rounded-2xl bg-surface border border-white/12 gap-1">
+            <button type="button" data-cosmic="gargantua" data-interactive="true"
+                    class="cosmic-tab nowrap-pill px-3.5 py-1.5 rounded-xl font-mono text-[10px] font-bold bg-limeSignal text-obsidian transition">
+              GARGANTUA
+            </button>
+            <button type="button" data-cosmic="whistler" data-interactive="true"
+                    class="cosmic-tab nowrap-pill px-3.5 py-1.5 rounded-xl font-mono text-[10px] font-bold text-zinc-300 transition">
+              WHISTLER × FFT
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-surface/90 border border-white/12 p-3">
+            <p id="cosmic-caption" class="text-[11px] text-zinc-300 leading-snug">
+              Touch or drag across the canvas. Turning Schwarzschild black-hole accretion physics into live interactive art — switch to Whistler × FFT to inspect live Fourier dispersion.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 09: THE DUALITY SLIDER (OFF-DUTY <-> LOCKED-IN)               -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="8">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-softLav uppercase">09 • BALANCED MODE</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+            The <span class="font-serif italic font-normal text-softLav">duality.</span>
+          </h2>
+          <p class="stagger stagger-2 mt-1 text-xs text-zinc-400">Drag the slider to shift the vibe.</p>
+        </div>
+
+        <!-- Dynamic Duality Items -->
+        <div id="duality-list" class="stagger stagger-3 space-y-2 my-auto"></div>
+
+        <!-- Interactive Slider Control -->
+        <div class="stagger stagger-4 rounded-2xl bg-surface/95 border border-white/12 p-3.5 space-y-2.5" data-interactive="true">
+          <div class="flex items-center justify-between font-mono text-[9.5px] font-bold">
+            <span class="text-apexOrange">OFF-DUTY</span>
+            <span id="duality-badge" class="nowrap-pill px-2.5 py-0.5 rounded-full bg-white/10 text-white">BALANCED</span>
+            <span class="text-limeSignal">LOCKED-IN</span>
+          </div>
+          <input id="duality-slider" type="range" min="0" max="100" value="50" class="duality-slider" data-interactive="true" aria-label="Off-duty to locked-in duality slider" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 10: COLLECTOR'S BADGE VAULT (SCULPTED INLINE SVG EMBLEMS)     -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="9">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">10 • COLLECTOR'S VAULT</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+            2026 <span class="font-serif italic font-normal text-limeSignal">badges.</span>
+          </h2>
+          <p class="stagger stagger-2 mt-1 text-xs text-zinc-400">Tap any emblem to inspect the unlock.</p>
+        </div>
+
+        <!-- 5 Sculpted Vector Badges (3 + 2 Layout) -->
+        <div class="stagger stagger-3 space-y-2.5 my-auto" data-interactive="true">
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-badge="0" data-interactive="true" class="badge-item active-badge p-3 rounded-2xl bg-surface/90 border border-white/12 flex flex-col items-center gap-2 transition">
+              <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                <polygon points="24,3 43,14 43,34 24,45 5,34 5,14" fill="#181B12" stroke="#C6FF00" stroke-width="2.2"/>
+                <path d="M14 29 L21 22 L26 26 L34 16" stroke="#C6FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="34" cy="16" r="2.5" fill="#FFFFFF"/>
+              </svg>
+              <span class="font-mono text-[8.5px] text-zinc-200 text-center leading-tight">Sem 3 Flow</span>
+            </button>
+
+            <button type="button" data-badge="1" data-interactive="true" class="badge-item p-3 rounded-2xl bg-surface/90 border border-white/12 flex flex-col items-center gap-2 transition">
+              <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" fill="#1B1626" stroke="#C4B5FD" stroke-width="2.2"/>
+                <path d="M13 26v-3a11 11 0 0 1 22 0v3" stroke="#C4B5FD" stroke-width="2.4" stroke-linecap="round"/>
+                <rect x="11" y="25" width="5" height="9" rx="2" fill="#C4B5FD"/>
+                <rect x="32" y="25" width="5" height="9" rx="2" fill="#C4B5FD"/>
+              </svg>
+              <span class="font-mono text-[8.5px] text-zinc-200 text-center leading-tight">IEM Purist</span>
+            </button>
+
+            <button type="button" data-badge="2" data-interactive="true" class="badge-item p-3 rounded-2xl bg-surface/90 border border-white/12 flex flex-col items-center gap-2 transition">
+              <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+                <rect x="5" y="5" width="38" height="38" rx="12" fill="#22140E" stroke="#FF5C1A" stroke-width="2.2"/>
+                <path d="M14 31 A 11 11 0 1 1 34 31" stroke="#FF5C1A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="24" y1="26" x2="31" y2="18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="24" cy="26" r="2.5" fill="#FF5C1A"/>
+              </svg>
+              <span class="font-mono text-[8.5px] text-zinc-200 text-center leading-tight">648cc Twin</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-badge="3" data-interactive="true" class="badge-item p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center gap-3 transition text-left">
+              <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" fill="#10182B" stroke="#2D5BFF" stroke-width="2.2"/>
+                <path d="M10 24 Q15 11 20 24 T30 24 T38 24" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              </svg>
+              <div>
+                <p class="font-display font-bold text-xs text-white leading-tight">Fourier Wave</p>
+                <p class="font-mono text-[8.5px] text-zinc-400">Signals &amp; FFT</p>
+              </div>
+            </button>
+
+            <button type="button" data-badge="4" data-interactive="true" class="badge-item p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center gap-3 transition text-left">
+              <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none">
+                <polygon points="24,4 30,18 44,24 30,30 24,44 18,30 4,24 18,18" fill="#19210B" stroke="#C6FF00" stroke-width="2.2"/>
+                <circle cx="24" cy="24" r="4" fill="#C6FF00"/>
+              </svg>
+              <div>
+                <p class="font-display font-bold text-xs text-white leading-tight">Archetype</p>
+                <p class="font-mono text-[8.5px] text-limeSignal">Freq Chaser</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Badge Lore Box -->
+        <div class="stagger stagger-4 rounded-2xl bg-surface/95 border border-white/12 p-3.5">
+          <p id="badge-title" class="font-display font-bold text-sm text-limeSignal">Sem 3 Flow State</p>
+          <p id="badge-desc" class="mt-1 text-[11.5px] text-zinc-300 leading-snug">
+            Cruised through Sem 3 end-sems cleaner than the first two semesters — Signals &amp; Systems unlocked.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 11: SERRATED TAP-TO-STAMP THERMAL RECEIPT                     -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="10">
+      <div class="flex flex-col justify-between h-full">
+        <div>
+          <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-apexOrange uppercase">11 • FULL-YEAR RECEIPT</p>
+          <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(25px,6.8vw,31px)] leading-tight text-white">
+            2026 <span class="font-serif italic font-normal text-apexOrange">itemized.</span>
+          </h2>
+        </div>
+
+        <!-- Thermal Paper Receipt -->
+        <div id="receipt-card" data-interactive="true"
+             class="stagger stagger-3 receipt-paper rounded-sm px-4 py-4 my-auto cursor-pointer select-none">
+          <div class="text-center pb-2.5 border-b border-dashed border-zinc-400">
+            <p class="font-mono font-bold text-[12.5px] tracking-wider text-zinc-900">AMAN BANIK // 2026 LOG</p>
+            <p class="font-mono text-[8.5px] text-zinc-500 mt-0.5">JAN–DEC 2026 • NIT AGARTALA</p>
+          </div>
+
+          <div class="py-2.5 space-y-1.5 font-mono text-[9.5px] text-zinc-800 border-b border-dashed border-zinc-400">
+            <div class="flex justify-between gap-2"><span>01/26 GARGANTUA + GPU SIMS</span><span class="font-bold">SHIPPED</span></div>
+            <div class="flex justify-between gap-2"><span>03/26 CAMPUS CONCERT + BE</span><span class="font-bold">LOGGED</span></div>
+            <div class="flex justify-between gap-2"><span>04/26 SEC C CHEETOS BE ARC</span><span class="font-bold">CORE LORE</span></div>
+            <div class="flex justify-between gap-2"><span>05/26 FIRST RIDE: GT 650 GREY</span><span class="font-bold">10/10</span></div>
+            <div class="flex justify-between gap-2"><span>06/26 NEKO_AGENT &amp; AGEN V2</span><span class="font-bold">DEPLOYED</span></div>
+            <div class="flex justify-between gap-2"><span>07/26 FLYRANK AI ML INTERN</span><span class="font-bold">71% P@100</span></div>
+            <div class="flex justify-between gap-2"><span>08/26 CUDA LAB: RAW C++ &amp; PY</span><span class="font-bold">BUILT</span></div>
+            <div class="flex justify-between gap-2"><span>09/26 SIH: TEAM 6_BYTES NAKSHA</span><span class="font-bold">PLOT ARC</span></div>
+            <div class="flex justify-between gap-2"><span>10/26 WHISTLER FFT + LATENCY</span><span class="font-bold">19.21ns</span></div>
+            <div class="flex justify-between gap-2"><span>12/26 SEM 3 END-SEMS + S&amp;S</span><span class="font-bold">CLEARED</span></div>
+          </div>
+
+          <!-- Inline SVG Barcode -->
+          <div class="pt-3 flex flex-col items-center gap-1.5">
+            <svg viewBox="0 0 210 34" class="w-48 h-7" fill="#18181B" aria-hidden="true">
+              <rect x="2" y="0" width="3" height="34"/><rect x="8" y="0" width="2" height="34"/>
+              <rect x="13" y="0" width="5" height="34"/><rect x="21" y="0" width="2" height="34"/>
+              <rect x="26" y="0" width="4" height="34"/><rect x="34" y="0" width="2" height="34"/>
+              <rect x="39" y="0" width="6" height="34"/><rect x="49" y="0" width="2" height="34"/>
+              <rect x="54" y="0" width="3" height="34"/><rect x="61" y="0" width="5" height="34"/>
+              <rect x="69" y="0" width="2" height="34"/><rect x="74" y="0" width="3" height="34"/>
+              <rect x="81" y="0" width="6" height="34"/><rect x="91" y="0" width="2" height="34"/>
+              <rect x="96" y="0" width="4" height="34"/><rect x="103" y="0" width="2" height="34"/>
+              <rect x="109" y="0" width="5" height="34"/><rect x="118" y="0" width="2" height="34"/>
+              <rect x="123" y="0" width="3" height="34"/><rect x="129" y="0" width="6" height="34"/>
+              <rect x="139" y="0" width="2" height="34"/><rect x="145" y="0" width="4" height="34"/>
+              <rect x="152" y="0" width="2" height="34"/><rect x="158" y="0" width="5" height="34"/>
+              <rect x="167" y="0" width="2" height="34"/><rect x="172" y="0" width="4" height="34"/>
+              <rect x="180" y="0" width="6" height="34"/><rect x="190" y="0" width="2" height="34"/>
+              <rect x="195" y="0" width="4" height="34"/><rect x="203" y="0" width="3" height="34"/>
+            </svg>
+            <p class="font-mono text-[8.5px] tracking-widest text-zinc-500 uppercase">TAP RECEIPT TO STAMP</p>
+          </div>
+
+          <!-- Angled Multiply Ink Stamp -->
+          <div id="receipt-stamp" class="receipt-stamp pointer-events-none absolute right-3 bottom-12 px-2.5 py-1 border-2 border-rose-600 rounded-md font-mono font-bold text-[10.5px] tracking-wider text-rose-600 uppercase">
+            VERIFIED // 2026
+          </div>
+        </div>
+
+        <p class="stagger stagger-4 text-center font-mono text-[9.5px] text-zinc-400">
+          Sem 3 done. Carrying the momentum forward.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 12: NEXT-UP AMBITIONS QUEST BOARD                             -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="11">
+      <div class="flex flex-col justify-between h-full">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">12 • NEXT CHAPTER</p>
+            <h2 class="stagger stagger-2 mt-0.5 font-display font-bold text-[clamp(26px,7vw,32px)] leading-tight text-white">
+              Locked on <span class="font-serif italic font-normal text-limeSignal">what's next.</span>
+            </h2>
+          </div>
+          <span id="ambition-counter" class="stagger stagger-2 nowrap-pill mt-1 px-2.5 py-1 rounded-xl bg-limeSignal/15 border border-limeSignal/40 font-mono text-[9.5px] font-bold text-limeSignal">
+            6 / 6 ARMED
+          </span>
+        </div>
+
+        <!-- 6 Interactive Ambition Target Tiles -->
+        <div class="stagger stagger-3 grid grid-cols-2 gap-2 my-auto" data-interactive="true">
+          <button type="button" data-ambition="0" data-interactive="true" class="ambition-tile locked-in p-3 rounded-2xl bg-surface/90 border border-white/12 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between w-full">
+              <svg class="w-5 h-5 text-limeSignal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              <span class="ambition-check w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] font-bold">✓</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-[13px] text-white leading-tight">GSoC</p>
+              <p class="font-mono text-[8.5px] text-zinc-400">Systems &amp; ML Org</p>
+            </div>
+          </button>
+
+          <button type="button" data-ambition="1" data-interactive="true" class="ambition-tile locked-in p-3 rounded-2xl bg-surface/90 border border-white/12 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between w-full">
+              <svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span class="ambition-check w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] font-bold">✓</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-[13px] text-white leading-tight">LFX Mentorship</p>
+              <p class="font-mono text-[8.5px] text-zinc-400">Cloud &amp; Infra Core</p>
+            </div>
+          </button>
+
+          <button type="button" data-ambition="2" data-interactive="true" class="ambition-tile locked-in p-3 rounded-2xl bg-surface/90 border border-white/12 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between w-full">
+              <svg class="w-5 h-5 text-softLav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+              <span class="ambition-check w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] font-bold">✓</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-[13px] text-white leading-tight">Open Source</p>
+              <p class="font-mono text-[8.5px] text-zinc-400">Real PRs &amp; Tools</p>
+            </div>
+          </button>
+
+          <button type="button" data-ambition="3" data-interactive="true" class="ambition-tile locked-in p-3 rounded-2xl bg-surface/90 border border-white/12 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between w-full">
+              <svg class="w-5 h-5 text-apexOrange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span class="ambition-check w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] font-bold">✓</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-[13px] text-white leading-tight">Builder Spirit</p>
+              <p class="font-mono text-[8.5px] text-zinc-400">Ship &gt; Talk</p>
+            </div>
+          </button>
+
+          <button type="button" data-ambition="4" data-interactive="true" class="ambition-tile locked-in p-3 rounded-2xl bg-surface/90 border border-white/12 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between w-full">
+              <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10 12 7"/></svg>
+              <span class="ambition-check w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] font-bold">✓</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-[13px] text-white leading-tight">Football</p>
+              <p class="font-mono text-[8.5px] text-zinc-400">Pitch &amp; Sprints</p>
+            </div>
+          </button>
+
+          <button type="button" data-ambition="5" data-interactive="true" class="ambition-tile locked-in p-3 rounded-2xl bg-surface/90 border border-white/12 text-left flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between w-full">
+              <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span class="ambition-check w-4 h-4 rounded-full border border-white/25 flex items-center justify-center text-[9px] font-bold">✓</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-[13px] text-white leading-tight">Tech Writing</p>
+              <p class="font-mono text-[8.5px] text-zinc-400">Visual Deep Dives</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Manifesto Blueprint Readout -->
+        <div class="stagger stagger-4 rounded-2xl bg-surface/95 border border-white/12 p-3.5">
+          <div class="flex items-center justify-between mb-1">
+            <span id="ambition-label" class="font-mono text-[9.5px] font-bold text-limeSignal uppercase">NEXT BLUEPRINT</span>
+            <span class="font-mono text-[8.5px] text-zinc-400">TAP ANY TARGET</span>
+          </div>
+          <p id="ambition-desc" class="text-[11.5px] text-zinc-200 leading-snug">
+            Promising LFX mentorships, GSoC prep, steady OSS commits, visual technical breakdowns, and never losing the football pitch &amp; builder spark.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SLIDE 13: SHARE STUDIO & VIRAL GEMINI PROMPT                        -->
+    <!-- ================================================================== -->
+    <section class="slide" data-slide="12">
+      <div class="flex flex-col justify-between h-full">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="stagger stagger-1 font-mono text-[10px] tracking-[0.22em] text-limeSignal uppercase">13 • SHARE STUDIO</p>
+            <h2 class="stagger stagger-2 font-display font-bold text-[clamp(22px,6vw,26px)] leading-tight text-white">
+              Make it <span class="font-serif italic font-normal text-limeSignal">social.</span>
+            </h2>
+          </div>
+
+          <!-- 3 Integrated Card Styles -->
+          <div class="stagger stagger-2 inline-flex p-0.5 rounded-xl bg-surface border border-white/12 gap-0.5" data-interactive="true">
+            <button type="button" data-style="bento" data-interactive="true" class="style-pill nowrap-pill px-2 py-1 rounded-lg font-mono text-[9px] font-bold bg-limeSignal text-obsidian transition">Bento</button>
+            <button type="button" data-style="poster" data-interactive="true" class="style-pill nowrap-pill px-2 py-1 rounded-lg font-mono text-[9px] font-bold text-zinc-300 transition">Poster</button>
+            <button type="button" data-style="og" data-interactive="true" class="style-pill nowrap-pill px-2 py-1 rounded-lg font-mono text-[9px] font-bold text-zinc-300 transition">OG</button>
+          </div>
+        </div>
+
+        <!-- 4 Persona Colorway Palettes -->
+        <div class="stagger stagger-2 grid grid-cols-4 gap-1.5 mt-1.5" data-interactive="true">
+          <button type="button" data-palette="signal" data-interactive="true" class="palette-pill nowrap-pill py-1 rounded-lg font-mono text-[8.5px] font-bold bg-limeSignal/15 border border-limeSignal text-limeSignal transition">Signal</button>
+          <button type="button" data-palette="acid" data-interactive="true" class="palette-pill nowrap-pill py-1 rounded-lg font-mono text-[8.5px] font-bold bg-surface border border-white/12 text-zinc-300 transition">Acid Lab</button>
+          <button type="button" data-palette="copper" data-interactive="true" class="palette-pill nowrap-pill py-1 rounded-lg font-mono text-[8.5px] font-bold bg-surface border border-white/12 text-zinc-300 transition">Copper</button>
+          <button type="button" data-palette="ultra" data-interactive="true" class="palette-pill nowrap-pill py-1 rounded-lg font-mono text-[8.5px] font-bold bg-surface border border-white/12 text-zinc-300 transition">Ultra</button>
+        </div>
+
+        <!-- Live High-DPI Share Card Canvas Preview -->
+        <div class="stagger stagger-3 flex-1 my-2 flex items-center justify-center min-h-0" data-interactive="true">
+          <canvas id="share-preview-canvas" class="h-full max-h-[370px] w-auto rounded-2xl border border-white/15 shadow-2xl"></canvas>
+        </div>
+
+        <!-- Export & Viral Prompt Actions -->
+        <div class="stagger stagger-4 space-y-2" data-interactive="true">
+          <div class="grid grid-cols-2 gap-2">
+            <button id="open-save-modal-btn" type="button" data-interactive="true"
+                    class="py-2.5 px-3 rounded-xl bg-white text-obsidian font-display font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-zinc-200 active:scale-[0.98] transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Save Image</span>
+            </button>
+            <button id="copy-caption-btn" type="button" data-interactive="true"
+                    class="py-2.5 px-3 rounded-xl bg-surface border border-white/15 text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 hover:border-white/35 active:scale-[0.98] transition">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Caption</span>
+            </button>
+          </div>
+
+          <div class="flex gap-1.5">
+            <button id="copy-prompt-btn" type="button" data-interactive="true"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-limeSignal hover:bg-[#d4ff33] text-obsidian font-display font-bold text-[11.5px] flex items-center justify-center gap-1.5 shadow-[0_8px_24px_rgba(198,255,0,0.22)] active:scale-[0.98] transition">
+              <span>✦ Copy "Make Your Own" Gemini Prompt</span>
+            </button>
+            <button id="view-prompt-btn" type="button" data-interactive="true"
+                    class="nowrap-pill px-3 py-2.5 rounded-xl bg-surface border border-white/15 text-zinc-200 font-mono text-[10px] font-bold hover:border-limeSignal/60 transition">
+              View
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Feedback Pill -->
+    <div id="toast-box"
+         class="pointer-events-none opacity-0 translate-y-2 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900/95 border border-limeSignal/50 text-limeSignal font-mono text-[11px] font-bold shadow-2xl whitespace-nowrap">
+      Copied!
+    </div>
+  </main>
+
+  <!-- ================================================================== -->
+  <!-- SAVE IMAGE MODAL (STORY 9:16 • FEED 4:5 • WIDE 4:3)                 -->
+  <!-- ================================================================== -->
+  <div id="save-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-[390px] rounded-3xl bg-[#F4F3EF] text-obsidian p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-2xl tracking-tight">Save image</h3>
+        <button id="close-save-modal" type="button" aria-label="Close save modal"
+                class="w-9 h-9 rounded-full border border-zinc-400 flex items-center justify-center hover:bg-zinc-200 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Format Preview Stage -->
+      <div class="rounded-2xl bg-zinc-200/90 p-3 flex items-center justify-center h-52 overflow-hidden">
+        <canvas id="modal-export-canvas" class="max-h-full max-w-full rounded-xl shadow-lg"></canvas>
+      </div>
+
+      <!-- 3 Aspect Format Selectors -->
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-format="story" class="format-card p-2.5 rounded-2xl bg-obsidian text-white border border-obsidian text-center transition">
+          <div class="mx-auto w-3 h-5 rounded-sm bg-limeSignal mb-1"></div>
+          <p class="font-display font-bold text-xs">Story</p>
+          <p class="font-mono text-[8px] opacity-75">9:16 • 1080×1920</p>
+        </button>
+        <button type="button" data-format="feed" class="format-card p-2.5 rounded-2xl bg-white text-obsidian border border-zinc-300 text-center transition">
+          <div class="mx-auto w-4 h-5 rounded-sm border-2 border-zinc-500 mb-1"></div>
+          <p class="font-display font-bold text-xs">Feed</p>
+          <p class="font-mono text-[8px] opacity-75">4:5 • 1080×1350</p>
+        </button>
+        <button type="button" data-format="wide" class="format-card p-2.5 rounded-2xl bg-white text-obsidian border border-zinc-300 text-center transition">
+          <div class="mx-auto w-6 h-4 rounded-sm border-2 border-zinc-500 mb-1.5 mt-0.5"></div>
+          <p class="font-display font-bold text-xs">Wide</p>
+          <p class="font-mono text-[8px] opacity-75">4:3 • 1440×1080</p>
+        </button>
+      </div>
+
+      <p id="format-hint" class="text-center text-[11px] text-zinc-600">Best for Instagram, WhatsApp &amp; X vertical stories.</p>
+
+      <div class="space-y-2">
+        <button id="download-png-btn" type="button"
+                class="w-full py-3 rounded-2xl bg-obsidian text-limeSignal font-display font-bold text-sm hover:opacity-95 active:scale-[0.99] transition">
+          Download story image
+        </button>
+        <button id="open-fullscreen-img-btn" type="button"
+                class="w-full py-2.5 rounded-2xl bg-white border border-zinc-400 text-obsidian font-display font-bold text-xs hover:bg-zinc-100 transition">
+          Preview full-res (long-press save on mobile)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- FULLSCREEN IMAGE PREVIEW MODAL (FOR MOBILE LONG-PRESS SAVE)         -->
+  <!-- ================================================================== -->
+  <div id="img-preview-modal" class="hidden fixed inset-0 z-[60] bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4 gap-3">
+    <div class="flex items-center justify-between w-full max-w-md">
+      <span class="font-mono text-[10px] text-zinc-300">LONG-PRESS OR RIGHT-CLICK IMAGE TO SAVE</span>
+      <button id="close-img-preview" type="button" class="px-3 py-1 rounded-full bg-white/15 text-white font-mono text-xs">Close</button>
+    </div>
+    <img id="rendered-png-img" alt="Aman Banik 2026 Wrapped Card" class="max-h-[82vh] max-w-full rounded-2xl border border-white/20 shadow-2xl" />
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- VIRAL "MAKE YOUR OWN" GEMINI PROMPT MODAL                           -->
+  <!-- ================================================================== -->
+  <div id="prompt-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-surface border border-white/15 p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[9.5px] text-limeSignal uppercase">VIRAL GEMINI CANVAS PROMPT</p>
+          <h3 class="font-display font-bold text-lg text-white">Make Your Own 2026 Wrapped</h3>
+        </div>
+        <button id="close-prompt-modal" type="button" class="w-8 h-8 rounded-full bg-white/10 text-zinc-200 flex items-center justify-center">✕</button>
+      </div>
+      <textarea id="viral-prompt-textarea" readonly rows="11"
+                class="w-full rounded-2xl bg-black/70 border border-white/12 p-3 font-mono text-[10.5px] text-zinc-200 leading-relaxed focus:outline-none"></textarea>
+      <button id="modal-copy-prompt-btn" type="button"
+              class="w-full py-2.5 rounded-xl bg-limeSignal text-obsidian font-display font-bold text-xs">
+        Copy Prompt to Clipboard
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- APPLICATION LOGIC                                                   -->
+  <!-- ================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===========================================================
+       * 1. STORY STATE & AMBIENT PALETTES (13 SLIDES)
+       * =========================================================== */
+      const TOTAL_SLIDES = 13;
+      const SLIDE_DURATION_MS = 11500;
+      const AMBIENT_GRADIENTS = [
+        'radial-gradient(circle at 25% 25%, rgba(198,255,0,0.22), transparent 52%), radial-gradient(circle at 78% 78%, rgba(45,91,255,0.25), #09090B 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(45,91,255,0.26), transparent 52%), radial-gradient(circle at 75% 75%, rgba(198,255,0,0.18), #09090B 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(198,255,0,0.18), transparent 52%), radial-gradient(circle at 75% 75%, rgba(196,181,253,0.24), #09090B 72%)',
+        'radial-gradient(circle at 28% 25%, rgba(198,255,0,0.2), transparent 52%), radial-gradient(circle at 78% 78%, rgba(255,92,26,0.22), #09090B 72%)',
+        'radial-gradient(circle at 28% 25%, rgba(45,91,255,0.24), transparent 52%), radial-gradient(circle at 78% 75%, rgba(198,255,0,0.22), #09090B 72%)',
+        'radial-gradient(circle at 45% 30%, rgba(255,92,26,0.28), transparent 52%), radial-gradient(circle at 80% 80%, rgba(198,255,0,0.16), #09090B 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(198,255,0,0.2), transparent 52%), radial-gradient(circle at 75% 75%, rgba(45,91,255,0.22), #09090B 72%)',
+        'radial-gradient(circle at 50% 40%, rgba(198,255,0,0.12), transparent 52%), radial-gradient(circle at 20% 80%, rgba(45,91,255,0.25), #050609 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(196,181,253,0.24), transparent 52%), radial-gradient(circle at 75% 75%, rgba(255,92,26,0.22), #09090B 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(198,255,0,0.22), transparent 52%), radial-gradient(circle at 75% 75%, rgba(196,181,253,0.22), #09090B 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(255,92,26,0.18), transparent 52%), radial-gradient(circle at 75% 75%, rgba(198,255,0,0.16), #09090B 72%)',
+        'radial-gradient(circle at 26% 24%, rgba(198,255,0,0.22), transparent 52%), radial-gradient(circle at 78% 76%, rgba(45,91,255,0.22), #09090B 72%)',
+        'radial-gradient(circle at 30% 25%, rgba(198,255,0,0.22), transparent 52%), radial-gradient(circle at 75% 75%, rgba(45,91,255,0.24), #09090B 72%)',
+      ];
+
+      let currentSlide = 0;
+      let isPlaying = false;
+      let slideProgress = 0;
+      let lastTickTime = performance.now();
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const ambientAura = document.getElementById('ambient-aura');
+      const slideCounter = document.getElementById('slide-counter');
+      const progressContainer = document.getElementById('progress-container');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const toastBox = document.getElementById('toast-box');
+
+      // Build 13 segmented progress bars
+      const progressFills = [];
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const track = document.createElement('div');
+        track.className = 'h-[3px] rounded-full bg-white/15 overflow-hidden';
+        const fill = document.createElement('div');
+        fill.className = 'h-full w-0 bg-limeSignal transition-[width] duration-75';
+        track.appendChild(fill);
+        progressContainer.appendChild(track);
+        progressFills.push(fill);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastBox.textContent = msg;
+        toastBox.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed — open View to copy manually');
+        }
+      }
+
+      /* ===========================================================
+       * 2. WEB AUDIO ENGINE: 5 AMBIENT TRACKS + 270° TWIN + WHISTLER
+       * =========================================================== */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let masterGain = null;
+        let musicBus = null;
+        let spatialEQ = null;
+        let spatialBass = null;
+        let wetGainNode = null;
+        let analyser = null;
+        let reverbNode = null;
+        let delayNode = null;
+        let exhaustBus = null;
+        let stepTimer = null;
+        let rainSource = null;
+        let rainGain = null;
+        let stepIdx = 0;
+        let mode = 'mute';
+        let spatialOn = false;
+        let customAudioEl = null;
+        let customSourceNode = null;
+
+        // 270° Parallel-Twin + Whistler engine state
+        let engineRunning = false;
+        let throttleHeld = false;
+        let minBlipUntil = 0;
+        let rpm = 1150;
+        let crankAngle = 0;
+        let nextCombustionTime = 0;
+        let engineSchedTimer = null;
+        let whistlerOsc = null;
+        let whistlerOsc2 = null;
+        let whistlerGain = null;
+        let whistlerFilter = null;
+        let idleBedOsc = null;
+        let idleBedGain = null;
+        let burbleCooldown = 0;
+
+        function makeSaturationCurve(amount = 22) {
+          const n = 1024;
+          const curve = new Float32Array(n);
+          for (let i = 0; i < n; i++) {
+            const x = (i * 2) / n - 1;
+            curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+          }
+          return curve;
+        }
+
+        function ensureContext() {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            ctx = new AudioCtx();
+
+            masterGain = ctx.createGain();
+            masterGain.gain.value = 0.92;
+
+            musicBus = ctx.createGain();
+            musicBus.gain.value = 0.72;
+
+            spatialBass = ctx.createBiquadFilter();
+            spatialBass.type = 'lowshelf';
+            spatialBass.frequency.value = 130;
+            spatialBass.gain.value = 0;
+
+            spatialEQ = ctx.createBiquadFilter();
+            spatialEQ.type = 'highshelf';
+            spatialEQ.frequency.value = 3000;
+            spatialEQ.gain.value = 0;
+
+            analyser = ctx.createAnalyser();
+            analyser.fftSize = 64;
+            analyser.smoothingTimeConstant = 0.82;
+
+            // Warm Saturated Exhaust Bus for speaker-audible 270° Twin Thump
+            exhaustBus = ctx.createGain();
+            exhaustBus.gain.value = 1.05;
+            const shaper = ctx.createWaveShaper();
+            shaper.curve = makeSaturationCurve(22);
+            shaper.oversample = '2x';
+            const exhaustTone = ctx.createBiquadFilter();
+            exhaustTone.type = 'lowpass';
+            exhaustTone.frequency.value = 1150;
+            exhaustTone.Q.value = 1.1;
+            exhaustBus.connect(shaper);
+            shaper.connect(exhaustTone);
+            exhaustTone.connect(masterGain);
+
+            // Algorithmic Stereo Reverb
+            reverbNode = ctx.createConvolver();
+            const len = ctx.sampleRate * 2.2;
+            const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+            for (let ch = 0; ch < 2; ch++) {
+              const data = impulse.getChannelData(ch);
+              for (let i = 0; i < len; i++) {
+                const decay = Math.pow(1 - i / len, 2.6);
+                data[i] = (Math.random() * 2 - 1) * decay * 0.45;
+              }
+            }
+            reverbNode.buffer = impulse;
+            wetGainNode = ctx.createGain();
+            wetGainNode.gain.value = 0.34;
+
+            delayNode = ctx.createDelay(1.0);
+            delayNode.delayTime.value = 0.34;
+            const delayFb = ctx.createGain();
+            delayFb.gain.value = 0.28;
+            const delayWet = ctx.createGain();
+            delayWet.gain.value = 0.22;
+
+            musicBus.connect(spatialBass);
+            spatialBass.connect(spatialEQ);
+            spatialEQ.connect(analyser);
+            spatialEQ.connect(reverbNode);
+            reverbNode.connect(wetGainNode);
+            wetGainNode.connect(analyser);
+
+            spatialEQ.connect(delayNode);
+            delayNode.connect(delayFb);
+            delayFb.connect(delayNode);
+            delayNode.connect(delayWet);
+            delayWet.connect(analyser);
+
+            analyser.connect(masterGain);
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+        }
+
+        function stopRainLayer() {
+          if (rainSource) {
+            try { rainSource.stop(); } catch (_) {}
+            rainSource = null;
+          }
+        }
+
+        function startRainLayer() {
+          stopRainLayer();
+          const bufLen = ctx.sampleRate * 3;
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufLen; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            const crackle = Math.random() < 0.00055 ? (Math.random() * 0.28) : 0;
+            d[i] = (b0 + b1 + b2) * 0.22 + crackle;
+          }
+          rainSource = ctx.createBufferSource();
+          rainSource.buffer = buf;
+          rainSource.loop = true;
+          const filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.value = 1150;
+          filt.Q.value = 0.6;
+          rainGain = ctx.createGain();
+          rainGain.gain.value = 0.16;
+          rainSource.connect(filt);
+          filt.connect(rainGain);
+          rainGain.connect(musicBus);
+          rainSource.start();
+        }
+
+        function playTone(freq, type, startOffset, dur, peakGain, cutoff = 1800) {
+          if (!ctx) return;
+          const now = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const filt = ctx.createBiquadFilter();
+          const env = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          filt.type = 'lowpass';
+          filt.frequency.setValueAtTime(cutoff, now);
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(peakGain, now + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(filt);
+          filt.connect(env);
+          env.connect(musicBus);
+          osc.start(now);
+          osc.stop(now + dur + 0.05);
+        }
+
+        function playKick(startOffset, gainVal = 0.28) {
+          if (!ctx) return;
+          const now = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(118, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.linearRampToValueAtTime(gainVal, now + 0.008);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          osc.connect(env);
+          env.connect(musicBus);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+
+        function stopSequencer() {
+          clearInterval(stepTimer);
+          stepTimer = null;
+          stopRainLayer();
+          if (customAudioEl) {
+            customAudioEl.pause();
+          }
+        }
+
+        function setMode(nextMode) {
+          mode = nextMode;
+          stopSequencer();
+          if (mode === 'mute') {
+            syncAudioUI();
+            return;
+          }
+          ensureContext();
+          stepIdx = 0;
+
+          if (mode === 'mp3' && customAudioEl) {
+            customAudioEl.play().catch(() => {});
+            syncAudioUI();
+            return;
+          }
+
+          if (mode === 'lofi') {
+            startRainLayer();
+            const chords = [
+              [220.0, 261.63, 329.63, 392.0],
+              [174.61, 220.0, 261.63, 329.63],
+              [196.0, 246.94, 293.66, 349.23],
+              [164.81, 196.0, 246.94, 293.66],
+            ];
+            const tick = () => {
+              const bar = Math.floor(stepIdx / 8) % chords.length;
+              const beat = stepIdx % 8;
+              if (beat === 0) {
+                chords[bar].forEach((n, i) => playTone(n, 'triangle', i * 0.025, 2.3, 0.068, 950));
+              }
+              if (beat === 0 || beat === 5) playKick(0, 0.24);
+              if (beat === 2 || beat === 6) playTone(chords[bar][3] * 2, 'sine', 0, 0.35, 0.032, 1600);
+              stepIdx++;
+            };
+            tick();
+            stepTimer = setInterval(tick, 365);
+          } else if (mode === 'space') {
+            const pads = [
+              [110.0, 164.81, 246.94, 329.63],
+              [98.0, 146.83, 220.0, 293.66],
+              [130.81, 196.0, 246.94, 392.0],
+            ];
+            const tick = () => {
+              const c = pads[stepIdx % pads.length];
+              c.forEach((n, i) => playTone(n, 'sine', i * 0.09, 3.8, 0.06, 1200));
+              playTone(c[3] * 1.5, 'triangle', 0.8, 1.8, 0.022, 1500);
+              stepIdx++;
+            };
+            tick();
+            stepTimer = setInterval(tick, 2400);
+          } else if (mode === 'synth') {
+            const arp = [220, 261.63, 329.63, 392, 440, 392, 329.63, 293.66];
+            const tick = () => {
+              const note = arp[stepIdx % arp.length];
+              playTone(note, 'sawtooth', 0, 0.28, 0.055, 1650);
+              if (stepIdx % 4 === 0) playKick(0, 0.25);
+              if (stepIdx % 8 === 0) playTone(note / 2, 'triangle', 0, 1.4, 0.08, 700);
+              stepIdx++;
+            };
+            tick();
+            stepTimer = setInterval(tick, 185);
+          } else if (mode === 'aether') {
+            const scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+            const tick = () => {
+              const n1 = scale[(stepIdx * 2) % scale.length];
+              const n2 = scale[(stepIdx * 3 + 2) % scale.length];
+              playTone(n1, 'sine', 0, 1.8, 0.052, 2200);
+              playTone(n2 * 0.5, 'triangle', 0.12, 2.2, 0.05, 900);
+              stepIdx++;
+            };
+            tick();
+            stepTimer = setInterval(tick, 900);
+          } else if (mode === 'pulse') {
+            const bass = [110, 110, 130.81, 146.83];
+            const tick = () => {
+              const b = bass[Math.floor(stepIdx / 4) % bass.length];
+              if (stepIdx % 2 === 0) playKick(0, 0.22);
+              playTone(b * (stepIdx % 2 === 0 ? 1 : 2), 'triangle', 0, 0.22, 0.065, 1100);
+              if (stepIdx % 4 === 2) playTone(b * 4, 'sine', 0, 0.2, 0.03, 2000);
+              stepIdx++;
+            };
+            tick();
+            stepTimer = setInterval(tick, 240);
+          }
+          syncAudioUI();
+        }
+
+        function loadCustomMP3(file) {
+          ensureContext();
+          const url = URL.createObjectURL(file);
+          if (!customAudioEl) {
+            customAudioEl = new Audio();
+            customAudioEl.loop = true;
+            customSourceNode = ctx.createMediaElementSource(customAudioEl);
+            customSourceNode.connect(musicBus);
+          }
+          customAudioEl.src = url;
+          setMode('mp3');
+          showToast(`Loaded: ${file.name.slice(0, 22)}`);
+        }
+
+        function toggleSpatial() {
+          ensureContext();
+          if (mode === 'mute') {
+            setMode('lofi');
+          }
+          spatialOn = !spatialOn;
+          const now = ctx.currentTime;
+          spatialEQ.gain.setTargetAtTime(spatialOn ? 7.5 : 0, now, 0.08);
+          if (spatialBass) spatialBass.gain.setTargetAtTime(spatialOn ? 4.5 : 0, now, 0.08);
+          if (wetGainNode) wetGainNode.gain.setTargetAtTime(spatialOn ? 0.58 : 0.34, now, 0.08);
+          const vinyl = document.getElementById('vinyl-disc');
+          if (vinyl) vinyl.classList.toggle('vinyl-spatial-glow', spatialOn);
+          shimmer(spatialOn ? 660 : 420);
+          return spatialOn;
+        }
+
+        function shimmer(freq = 520) {
+          ensureContext();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.12);
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.linearRampToValueAtTime(0.08, now + 0.01);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          osc.connect(env);
+          env.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        }
+
+        function stampThud() {
+          ensureContext();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+          env.gain.setValueAtTime(0.35, now);
+          env.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(env);
+          env.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        /* ---------------------------------------------------------
+         * TRUE 270° PARALLEL-TWIN + PRIMARY-GEAR WHISTLER ENGINE
+         * --------------------------------------------------------- */
+        function fireCylinderPulse(when, isCylB, currentRpm, throttleAmt) {
+          if (!ctx || !exhaustBus) return;
+          const norm = Math.max(0, Math.min(1, (currentRpm - 1150) / 5650));
+
+          // 1) Punchy low-mid twin exhaust bark
+          const barkOsc = ctx.createOscillator();
+          const barkEnv = ctx.createGain();
+          const barkFilt = ctx.createBiquadFilter();
+
+          const startHz = (isCylB ? 185 : 205) + norm * 165;
+          const endHz = (isCylB ? 68 : 76) + norm * 42;
+          const pulseLen = 0.095 - norm * 0.036;
+
+          barkOsc.type = 'sawtooth';
+          barkOsc.frequency.setValueAtTime(startHz, when);
+          barkOsc.frequency.exponentialRampToValueAtTime(endHz, when + pulseLen);
+
+          barkFilt.type = 'bandpass';
+          barkFilt.frequency.setValueAtTime(210 + norm * 380, when);
+          barkFilt.Q.value = 1.15;
+
+          const barkPeak = (0.42 + norm * 0.28) * (0.62 + throttleAmt * 0.45);
+          barkEnv.gain.setValueAtTime(0.0001, when);
+          barkEnv.gain.linearRampToValueAtTime(barkPeak, when + 0.006);
+          barkEnv.gain.exponentialRampToValueAtTime(0.0001, when + pulseLen + 0.035);
+
+          barkOsc.connect(barkFilt);
+          barkFilt.connect(barkEnv);
+          barkEnv.connect(exhaustBus);
+          barkOsc.start(when);
+          barkOsc.stop(when + pulseLen + 0.05);
+
+          // 2) Warm long-stroke chest thump body
+          const thumpOsc = ctx.createOscillator();
+          const thumpEnv = ctx.createGain();
+          thumpOsc.type = 'triangle';
+          thumpOsc.frequency.setValueAtTime((isCylB ? 112 : 124) + norm * 52, when);
+          thumpOsc.frequency.exponentialRampToValueAtTime(48 + norm * 18, when + 0.095);
+          thumpEnv.gain.setValueAtTime(0.0001, when);
+          thumpEnv.gain.linearRampToValueAtTime(0.38 + norm * 0.16, when + 0.008);
+          thumpEnv.gain.exponentialRampToValueAtTime(0.0001, when + 0.115);
+          thumpOsc.connect(thumpEnv);
+          thumpEnv.connect(exhaustBus);
+          thumpOsc.start(when);
+          thumpOsc.stop(when + 0.13);
+        }
+
+        function triggerOverrunBurble(when) {
+          if (!ctx || !exhaustBus) return;
+          const osc = ctx.createOscillator();
+          const filt = ctx.createBiquadFilter();
+          const env = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(145 + Math.random() * 48, when);
+          osc.frequency.exponentialRampToValueAtTime(52, when + 0.09);
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(280, when);
+          filt.Q.value = 1.4;
+          env.gain.setValueAtTime(0.0001, when);
+          env.gain.linearRampToValueAtTime(0.42, when + 0.007);
+          env.gain.exponentialRampToValueAtTime(0.0001, when + 0.1);
+          osc.connect(filt);
+          filt.connect(env);
+          env.connect(exhaustBus);
+          osc.start(when);
+          osc.stop(when + 0.12);
+        }
+
+        function startEngineRev() {
+          ensureContext();
+          throttleHeld = true;
+          minBlipUntil = performance.now() + 380;
+          if (musicBus) musicBus.gain.setTargetAtTime(0.14, ctx.currentTime, 0.1);
+
+          if (!engineRunning) {
+            engineRunning = true;
+            crankAngle = 0;
+            nextCombustionTime = ctx.currentTime + 0.015;
+
+            whistlerOsc = ctx.createOscillator();
+            whistlerOsc2 = ctx.createOscillator();
+            whistlerFilter = ctx.createBiquadFilter();
+            whistlerGain = ctx.createGain();
+
+            whistlerOsc.type = 'sine';
+            whistlerOsc2.type = 'triangle';
+            whistlerFilter.type = 'bandpass';
+            whistlerFilter.frequency.value = 1150;
+            whistlerFilter.Q.value = 2.6;
+            whistlerGain.gain.setValueAtTime(0.001, ctx.currentTime);
+
+            whistlerOsc.connect(whistlerFilter);
+            whistlerOsc2.connect(whistlerFilter);
+            whistlerFilter.connect(whistlerGain);
+            whistlerGain.connect(masterGain);
+
+            whistlerOsc.start();
+            whistlerOsc2.start();
+
+            idleBedOsc = ctx.createOscillator();
+            idleBedGain = ctx.createGain();
+            idleBedOsc.type = 'triangle';
+            idleBedOsc.frequency.value = 68;
+            idleBedGain.gain.setValueAtTime(0.06, ctx.currentTime);
+            idleBedOsc.connect(idleBedGain);
+            idleBedGain.connect(exhaustBus);
+            idleBedOsc.start();
+
+            engineSchedTimer = setInterval(tickEngineLoop, 22);
+          }
+          tickEngineLoop();
+        }
+
+        function releaseEngineRev() {
+          throttleHeld = false;
+        }
+
+        function stopEngineCleanly() {
+          engineRunning = false;
+          throttleHeld = false;
+          clearInterval(engineSchedTimer);
+          const now = ctx ? ctx.currentTime : 0;
+          if (whistlerGain && ctx) whistlerGain.gain.setTargetAtTime(0.0001, now, 0.08);
+          if (idleBedGain && ctx) idleBedGain.gain.setTargetAtTime(0.0001, now, 0.08);
+          setTimeout(() => {
+            try { whistlerOsc && whistlerOsc.stop(); } catch (_) {}
+            try { whistlerOsc2 && whistlerOsc2.stop(); } catch (_) {}
+            try { idleBedOsc && idleBedOsc.stop(); } catch (_) {}
+            whistlerOsc = whistlerOsc2 = idleBedOsc = null;
+          }, 180);
+          if (musicBus && ctx) musicBus.gain.setTargetAtTime(0.72, ctx.currentTime, 0.35);
+          updateTachoUI(1150, 'IDLE');
+        }
+
+        function tickEngineLoop() {
+          if (!ctx || !engineRunning) return;
+          const now = ctx.currentTime;
+          const pulling = throttleHeld || performance.now() < minBlipUntil;
+
+          let phase = 'IDLE';
+          if (pulling) {
+            const target = 6850;
+            rpm += (target - rpm) * 0.056 + 34;
+            if (rpm > 6850) rpm = 6740 + Math.sin(now * 32) * 85;
+
+            if (rpm > 5900) phase = 'PEAK';
+            else if (rpm > 3500) phase = 'LOAD';
+            else phase = 'TORQUE';
+          } else {
+            rpm -= (rpm - 1150) * 0.038 + 20;
+            phase = 'OVERRUN';
+            if (rpm < 4600 && rpm > 1900 && burbleCooldown <= 0 && Math.random() < 0.2) {
+              triggerOverrunBurble(now + 0.01);
+              burbleCooldown = 6;
+            }
+            if (burbleCooldown > 0) burbleCooldown--;
+
+            if (rpm <= 1190) {
+              rpm = 1150;
+              stopEngineCleanly();
+              return;
+            }
+          }
+
+          const norm = Math.max(0, Math.min(1, (rpm - 1150) / 5700));
+          updateTachoUI(rpm, phase);
+
+          if (whistlerOsc && whistlerOsc2 && whistlerFilter && whistlerGain) {
+            const whistleHz = 820 + norm * 2150;
+            whistlerOsc.frequency.setTargetAtTime(whistleHz, now, 0.025);
+            whistlerOsc2.frequency.setTargetAtTime(whistleHz * 1.498, now, 0.025);
+            whistlerFilter.frequency.setTargetAtTime(whistleHz * 1.12, now, 0.025);
+            const wGain = (pulling ? 0.13 : 0.085) * (0.32 + norm * 0.85);
+            whistlerGain.gain.setTargetAtTime(wGain, now, 0.035);
+          }
+
+          if (nextCombustionTime < now - 0.04) {
+            nextCombustionTime = now + 0.01;
+          }
+          const degPerSec = (rpm / 60) * 360;
+          const horizon = now + 0.085;
+          while (nextCombustionTime < horizon) {
+            const isCylB = crankAngle === 270;
+            fireCylinderPulse(nextCombustionTime, isCylB, rpm, pulling ? 1 : 0.35);
+            const deltaDeg = isCylB ? 450 : 270;
+            crankAngle = isCylB ? 0 : 270;
+            nextCombustionTime += deltaDeg / degPerSec;
+          }
+        }
+
+        function getAnalyserData(arr) {
+          if (analyser && mode !== 'mute') {
+            analyser.getByteFrequencyData(arr);
+            return true;
+          }
+          return false;
+        }
+
+        return {
+          getMode: () => mode,
+          setMode,
+          loadCustomMP3,
+          toggleSpatial,
+          shimmer,
+          stampThud,
+          startEngineRev,
+          releaseEngineRev,
+          stopEngineCleanly,
+          getAnalyserData,
+        };
+      })();
+
+      /* ===========================================================
+       * 3. AUDIO HUD & TRACK SWITCHER SYNC
+       * =========================================================== */
+      const TRACK_CYCLE = ['lofi', 'space', 'synth', 'aether', 'pulse', 'mute'];
+      const TRACK_LABELS = { lofi: 'LO-FI', space: 'SPACE', synth: 'SYNTH', aether: 'AETHER', pulse: 'PULSE', mp3: 'MP3', mute: 'MUTE' };
+      const hudAudioLabel = document.getElementById('hud-audio-label');
+      const vinylDisc = document.getElementById('vinyl-disc');
+
+      function syncAudioUI() {
+        const m = SoundEngine.getMode();
+        hudAudioLabel.textContent = TRACK_LABELS[m] || 'MUTE';
+        if (vinylDisc) {
+          vinylDisc.classList.toggle('vinyl-paused', m === 'mute');
+        }
+        document.querySelectorAll('.track-pill').forEach((btn) => {
+          const active = btn.dataset.track === m;
+          btn.className = active
+            ? 'track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-limeSignal text-obsidian text-center transition'
+            : 'track-pill nowrap-pill py-1.5 px-1 rounded-xl font-mono text-[8.5px] font-bold bg-white/8 text-zinc-300 text-center transition';
+        });
+      }
+
+      document.getElementById('hud-audio-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cur = SoundEngine.getMode();
+        const idx = TRACK_CYCLE.indexOf(cur);
+        const next = TRACK_CYCLE[(idx + 1) % TRACK_CYCLE.length];
+        SoundEngine.setMode(next);
+        showToast(next === 'mute' ? 'Audio Muted' : `Track: ${TRACK_LABELS[next]}`);
+      });
+
+      document.querySelectorAll('.track-pill').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          SoundEngine.setMode(btn.dataset.track);
+        });
+      });
+
+      const mp3Input = document.getElementById('mp3-input');
+      document.getElementById('mp3-upload-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        mp3Input.click();
+      });
+      mp3Input.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          SoundEngine.loadCustomMP3(e.target.files[0]);
+        }
+      });
+
+      /* ===========================================================
+       * 4. NAVIGATION, PROGRESS LOOP & TOUCH SWIPE
+       * =========================================================== */
+      function setPlaying(val) {
+        isPlaying = val;
+        iconPlay.classList.toggle('hidden', isPlaying);
+        iconPause.classList.toggle('hidden', !isPlaying);
+      }
+
+      function goToSlide(idx, userTriggered = true) {
+        if (currentSlide === 5 && idx !== 5) {
+          SoundEngine.stopEngineCleanly();
+        }
+        currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, idx));
+        slideProgress = 0;
+
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+        ambientAura.style.background = AMBIENT_GRADIENTS[currentSlide];
+        slideCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')}/${TOTAL_SLIDES}`;
+
+        progressFills.forEach((fill, i) => {
+          fill.style.width = i < currentSlide ? '100%' : '0%';
+        });
+
+        if (currentSlide === 5 && !scratchRevealed) {
+          setPlaying(false);
+          setTimeout(initScratchCanvas, 60);
+        } else if (currentSlide === 12) {
+          setPlaying(false);
+          renderShareCard(shareCanvas, currentCardStyle, currentPaletteKey, 'story');
+        } else if (userTriggered && !isPlaying && currentSlide !== 0 && currentSlide !== 5) {
+          setPlaying(true);
+        }
+      }
+
+      function tickStory(now) {
+        const dt = now - lastTickTime;
+        lastTickTime = now;
+        if (isPlaying && currentSlide > 0 && currentSlide < TOTAL_SLIDES - 1) {
+          slideProgress += dt / SLIDE_DURATION_MS;
+          if (slideProgress >= 1) {
+            goToSlide(currentSlide + 1, false);
+          } else {
+            progressFills[currentSlide].style.width = `${(slideProgress * 100).toFixed(2)}%`;
+          }
+        }
+        requestAnimationFrame(tickStory);
+      }
+
+      document.getElementById('hud-play-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPlaying(!isPlaying);
+      });
+
+      document.getElementById('start-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (SoundEngine.getMode() === 'mute') {
+          SoundEngine.setMode('lofi');
+        }
+        setPlaying(true);
+        goToSlide(1, true);
+      });
+
+      document.getElementById('desktop-prev').addEventListener('click', () => goToSlide(currentSlide - 1));
+      document.getElementById('desktop-next').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+      // Edge tap & horizontal swipe navigation
+      const storyShell = document.getElementById('story-shell');
+      let touchStartX = 0, touchStartY = 0;
+
+      storyShell.addEventListener('click', (e) => {
+        if (e.target.closest('[data-interactive="true"], button, input, a, canvas#scratch-canvas, canvas#cosmic-canvas')) return;
+        const rect = storyShell.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        if (x < rect.width * 0.3) goToSlide(currentSlide - 1);
+        else if (x > rect.width * 0.7) goToSlide(currentSlide + 1);
+      });
+
+      storyShell.addEventListener('touchstart', (e) => {
+        if (e.target.closest('[data-interactive="true"]')) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      storyShell.addEventListener('touchend', (e) => {
+        if (!touchStartX) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goToSlide(currentSlide + 1);
+          else goToSlide(currentSlide - 1);
+        }
+      }, { passive: true });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        else if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+        else if (e.key === ' ') {
+          e.preventDefault();
+          setPlaying(!isPlaying);
+        }
+      });
+
+      /* ===========================================================
+       * 5. SLIDE 01 — HERO STARFIELD CANVAS
+       * =========================================================== */
+      const heroCanvas = document.getElementById('hero-star-canvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      const stars = Array.from({ length: 65 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.4 + 0.4,
+        v: Math.random() * 0.00025 + 0.00008,
+        a: Math.random() * 0.65 + 0.2,
+      }));
+
+      function animateHeroStars() {
+        if (currentSlide === 0 && heroCanvas.width > 0) {
+          heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+          stars.forEach((s) => {
+            s.y -= s.v;
+            if (s.y < 0) s.y = 1;
+            heroCtx.fillStyle = `rgba(255,255,255,${s.a})`;
+            heroCtx.beginPath();
+            heroCtx.arc(s.x * heroCanvas.width, s.y * heroCanvas.height, s.r, 0, Math.PI * 2);
+            heroCtx.fill();
+          });
+        }
+        requestAnimationFrame(animateHeroStars);
+      }
+
+      /* ===========================================================
+       * 6. SLIDE 02 — COLLEGE LOCK-IN ARC (SEM 2 -> SUMMER -> SEM 3)
+       * =========================================================== */
+      const ARC_DATA = [
+        {
+          t: 0,
+          tag: 'SEM 2',
+          era: 'SPRING 2026 • BE / IP / PHY / CHEM',
+          pillClass: 'bg-cobaltElec text-white',
+          body: 'Basic Electronics, IP, Physics & Chem — spotlight on BE and the iconic Sec C "Cheetos" encounter (first 1st-year batch at NIT).',
+        },
+        {
+          t: 0.5,
+          tag: 'SUMMER',
+          era: 'JUN–SEP 2026 • FULL LOCK-IN',
+          pillClass: 'bg-apexOrange text-obsidian',
+          body: 'Full lock-in mode. First ML internship at FlyRank AI, agentic swarms, and raw C++/Python CUDA experiments.',
+        },
+        {
+          t: 1,
+          tag: 'SEM 3 DONE',
+          era: 'FALL–DEC 2026 • SIGNALS & SYSTEMS',
+          pillClass: 'bg-limeSignal text-obsidian',
+          body: 'Signals & Systems reunion with the same legend — Sem 3 end-sems officially wrapped, cleaner flow & finer than the first two.',
+        },
+      ];
+
+      const arcPath = document.getElementById('arc-path');
+      const arcDot = document.getElementById('arc-dot');
+      const arcEraLabel = document.getElementById('arc-era-label');
+      const arcTag = document.getElementById('arc-tag');
+      const arcBody = document.getElementById('arc-body');
+      let currentArcT = 0;
+      let arcAnimFrame = null;
+
+      function setArcNode(idx, animateDot = true) {
+        const d = ARC_DATA[idx];
+        const totalLen = arcPath.getTotalLength();
+        const targetT = d.t;
+        arcEraLabel.textContent = d.era;
+        arcTag.textContent = d.tag;
+        arcBody.textContent = d.body;
+
+        document.querySelectorAll('.arc-btn').forEach((btn, i) => {
+          btn.className = i === idx
+            ? `arc-btn nowrap-pill py-1.5 px-2 rounded-xl font-mono text-[10px] font-bold ${d.pillClass} transition`
+            : 'arc-btn nowrap-pill py-1.5 px-2 rounded-xl font-mono text-[10px] font-bold bg-white/8 text-zinc-300 transition';
+        });
+
+        cancelAnimationFrame(arcAnimFrame);
+        if (!animateDot) {
+          currentArcT = targetT;
+          const pt = arcPath.getPointAtLength(totalLen * currentArcT);
+          arcDot.setAttribute('cx', pt.x);
+          arcDot.setAttribute('cy', pt.y);
+          return;
+        }
+        const startT = currentArcT;
+        const startTime = performance.now();
+        const dur = 360;
+        function stepDot(now) {
+          const p = Math.min(1, (now - startTime) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          currentArcT = startT + (targetT - startT) * eased;
+          const pt = arcPath.getPointAtLength(totalLen * currentArcT);
+          arcDot.setAttribute('cx', pt.x);
+          arcDot.setAttribute('cy', pt.y);
+          if (p < 1) arcAnimFrame = requestAnimationFrame(stepDot);
+        }
+        arcAnimFrame = requestAnimationFrame(stepDot);
+      }
+
+      document.querySelectorAll('.arc-btn, .arc-node-dot').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          const idx = Number(btn.dataset.arc);
+          setArcNode(idx, true);
+          SoundEngine.shimmer(380 + idx * 120);
+        });
+      });
+
+      /* ===========================================================
+       * 7. SLIDE 03 — REAL MUSIC ROTATION, VISUALIZER & SPATIAL
+       * =========================================================== */
+      const MUSIC_DATA = [
+        { title: 'Kalyani (Remix) • Top Repeat', desc: 'Personal favorite track of 2026 — instant flow lock on wired IEMs.' },
+        { title: 'Aditya Rikhari • Promise', desc: 'Favorite artist of the year. Promise on late-night lossless cooldown loops.' },
+        { title: 'Judai & High-BPM Phonk', desc: 'Sem 2 soundtrack — late-night Basic Electronics prep and lab sprints.' },
+        { title: 'Ashke (New) • Fresh Rotation', desc: 'Recent late-2026 loop carrying the post-end-sem momentum.' },
+      ];
+
+      const musicTitleEl = document.getElementById('music-title');
+      const musicDescEl = document.getElementById('music-desc');
+      document.querySelectorAll('.music-tab').forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          const idx = Number(tab.dataset.music);
+          document.querySelectorAll('.music-tab').forEach((t, i) => {
+            t.className = i === idx
+              ? 'music-tab p-2 rounded-xl bg-limeSignal text-obsidian text-left transition'
+              : 'music-tab p-2 rounded-xl bg-surface border border-white/12 text-zinc-200 text-left transition';
+          });
+          musicTitleEl.textContent = MUSIC_DATA[idx].title;
+          musicDescEl.textContent = MUSIC_DATA[idx].desc;
+          SoundEngine.shimmer(440 + idx * 70);
+        });
+      });
+
+      const spatialBtn = document.getElementById('spatial-btn');
+      spatialBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOn = SoundEngine.toggleSpatial();
+        spatialBtn.textContent = `Spatial / Lossless: ${isOn ? 'ON' : 'OFF'}`;
+        spatialBtn.className = isOn
+          ? 'nowrap-pill px-3 py-1.5 rounded-full bg-limeSignal/15 border border-limeSignal font-mono text-[9px] text-limeSignal font-bold transition'
+          : 'nowrap-pill px-3 py-1.5 rounded-full bg-surface border border-white/15 font-mono text-[9px] text-zinc-200 transition';
+        showToast(isOn ? 'Lossless Spatial Boost ON (+Air & Warmth)' : 'Spatial Boost OFF');
+      });
+
+      const concertPill = document.getElementById('concert-pill');
+      concertPill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.shimmer(587);
+        showToast('Mar 2026 • Live Campus Concert Core Memory');
+      });
+
+      // Live Web Audio Visualizer Bars
+      const vizCanvas = document.getElementById('audio-viz-canvas');
+      const vizCtx = vizCanvas.getContext('2d');
+      const freqBins = new Uint8Array(32);
+
+      function animateAudioViz(now) {
+        if (currentSlide === 2 && vizCanvas.width > 0) {
+          const w = vizCanvas.width;
+          const h = vizCanvas.height;
+          vizCtx.clearRect(0, 0, w, h);
+          const hasAudio = SoundEngine.getAnalyserData(freqBins);
+          const bars = 24;
+          const gap = 5;
+          const bw = (w - gap * (bars - 1)) / bars;
+
+          for (let i = 0; i < bars; i++) {
+            const val = hasAudio
+              ? freqBins[i] / 255
+              : (0.14 + 0.1 * Math.sin(now * 0.004 + i * 0.55));
+            const bh = Math.max(4, val * (h - 6));
+            const x = i * (bw + gap);
+            const y = h - bh;
+            const grad = vizCtx.createLinearGradient(0, y, 0, h);
+            grad.addColorStop(0, '#C6FF00');
+            grad.addColorStop(1, '#C4B5FD');
+            vizCtx.fillStyle = grad;
+            vizCtx.beginPath();
+            vizCtx.roundRect(x, y, bw, bh, 4);
+            vizCtx.fill();
+          }
+        }
+        requestAnimationFrame(animateAudioViz);
+      }
+
+      /* ===========================================================
+       * 8. SLIDE 04 — PERSONALITY DNA TRAITS
+       * =========================================================== */
+      const TRAIT_COPY = [
+        '<span class="text-limeSignal font-semibold">Zero-Hype Builder:</span> Skipped inflated buzzwords to hit 71% Precision@100 with clean feature engineering and bare-metal latency benches.',
+        '<span class="text-apexOrange font-semibold">Lossless Purist:</span> Wired IEMs, fine-tuned DTS:X profiles, and clean frequency response for late-night focus & cooldowns.',
+        '<span class="text-softLav font-semibold">Visual Thinker:</span> Breaking down complex distributed systems, signals, and GPU architectures into crisp visual diagrams.',
+        '<span class="text-blue-400 font-semibold">Midnight Sprinter:</span> Equally wired for evening football sprints on the pitch and shipping clean code past midnight.',
+      ];
+
+      const traitDetailEl = document.getElementById('trait-detail');
+      document.querySelectorAll('.trait-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          const idx = Number(card.dataset.trait);
+          document.querySelectorAll('.trait-card').forEach((c, i) => c.classList.toggle('selected-trait', i === idx));
+          traitDetailEl.innerHTML = TRAIT_COPY[idx];
+          SoundEngine.shimmer(420 + idx * 80);
+        });
+      });
+
+      /* ===========================================================
+       * 9. SLIDE 05 — SIH 2026 VERIFICATION PULSE
+       * =========================================================== */
+      const sihStages = Array.from(document.querySelectorAll('.sih-stage'));
+      const sihReadout = document.getElementById('sih-readout');
+      let sihAnimating = false;
+
+      const SIH_STAGE_META = [
+        { badge: 'PARSED ✓', freq: 392, log: 'STAGE 01 • OCR + LAYOUT PARSED IN 140ms' },
+        { badge: 'ISSUER OK', freq: 493.88, log: 'STAGE 02 • DIGILOCKER ISSUER SIGNATURE VALID' },
+        { badge: 'HASH LOCKED', freq: 587.33, log: 'STAGE 03 • SHA-256: 8F3A...C91D TAMPER-LOCKED' },
+        { badge: 'VERIFIED ✓', freq: 783.99, log: 'STAGE 04 • RAG CROSS-AUDIT CONFIDENCE 99.4%' },
+      ];
+
+      sihStages.forEach((st, idx) => {
+        st.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (sihAnimating) return;
+          setPlaying(false);
+          const meta = SIH_STAGE_META[idx];
+          sihStages.forEach((s) => s.classList.remove('active-pulse'));
+          st.classList.add('active-pulse');
+          const badgeEl = st.querySelector('.sih-status');
+          badgeEl.textContent = meta.badge;
+          badgeEl.className = 'sih-status nowrap-pill font-mono text-[8.5px] font-bold text-limeSignal';
+          sihReadout.textContent = meta.log;
+          sihReadout.className = 'text-center font-mono text-[9.5px] font-bold text-limeSignal';
+          SoundEngine.shimmer(meta.freq);
+        });
+      });
+
+      document.getElementById('sih-pulse-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (sihAnimating) return;
+        setPlaying(false);
+        sihAnimating = true;
+        sihReadout.textContent = 'RUNNING N.A.K.S.H.A PIPELINE...';
+        sihReadout.className = 'text-center font-mono text-[9.5px] text-zinc-300';
+        sihStages.forEach((st) => {
+          st.classList.remove('active-pulse');
+          st.querySelector('.sih-status').textContent = 'PENDING';
+          st.querySelector('.sih-status').className = 'sih-status nowrap-pill font-mono text-[8.5px] text-zinc-400';
+        });
+
+        sihStages.forEach((st, idx) => {
+          setTimeout(() => {
+            const meta = SIH_STAGE_META[idx];
+            st.classList.add('active-pulse');
+            const badgeEl = st.querySelector('.sih-status');
+            badgeEl.textContent = meta.badge;
+            badgeEl.className = 'sih-status nowrap-pill font-mono text-[8.5px] font-bold text-limeSignal';
+            sihReadout.textContent = meta.log;
+            sihReadout.className = 'text-center font-mono text-[9.5px] font-bold text-limeSignal';
+            SoundEngine.shimmer(meta.freq);
+
+            if (idx === sihStages.length - 1) {
+              setTimeout(() => {
+                sihReadout.textContent = 'N.A.K.S.H.A VERIFIED • ZERO TAMPERING • TEAM 6_BYTES';
+                sihAnimating = false;
+              }, 350);
+            }
+          }, idx * 320);
+        });
+      });
+
+      /* ===========================================================
+       * 10. SLIDE 06 — GT 650 SCRATCH FOIL + 18-SEGMENT TACHOMETER
+       * =========================================================== */
+      const scratchCanvas = document.getElementById('scratch-canvas');
+      const scratchCtx = scratchCanvas.getContext('2d');
+      let scratchRevealed = false;
+      let isScratching = false;
+      let scratchStrokes = 0;
+
+      function initScratchCanvas() {
+        if (scratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        scratchCanvas.width = rect.width;
+        scratchCanvas.height = rect.height;
+
+        const grad = scratchCtx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#52525B');
+        grad.addColorStop(0.45, '#A1A1AA');
+        grad.addColorStop(0.55, '#D4D4D8');
+        grad.addColorStop(1, '#3F3F46');
+        scratchCtx.globalCompositeOperation = 'source-over';
+        scratchCtx.fillStyle = grad;
+        scratchCtx.fillRect(0, 0, rect.width, rect.height);
+
+        scratchCtx.fillStyle = '#09090B';
+        scratchCtx.font = '700 13px "JetBrains Mono", monospace';
+        scratchCtx.textAlign = 'center';
+        scratchCtx.fillText('SCRATCH METALLIC FOIL', rect.width / 2, rect.height / 2 - 6);
+        scratchCtx.font = '500 10px "JetBrains Mono", monospace';
+        scratchCtx.fillText('MAY 2026 PLOT TWIST', rect.width / 2, rect.height / 2 + 14);
+      }
+
+      function revealScratchCard() {
+        if (scratchRevealed) return;
+        scratchRevealed = true;
+        scratchCanvas.style.opacity = '0';
+        scratchCanvas.style.pointerEvents = 'none';
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (scratchRevealed) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        scratchCtx.globalCompositeOperation = 'destination-out';
+        scratchCtx.beginPath();
+        scratchCtx.arc(x, y, 28, 0, Math.PI * 2);
+        scratchCtx.fill();
+        scratchStrokes++;
+        if (scratchStrokes > 18) revealScratchCard();
+      }
+
+      scratchCanvas.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        isScratching = true;
+        scratchAt(e.clientX, e.clientY);
+      });
+      scratchCanvas.addEventListener('pointermove', (e) => {
+        if (!isScratching) return;
+        e.stopPropagation();
+        scratchAt(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', () => { isScratching = false; });
+
+      document.getElementById('scratch-reveal-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        revealScratchCard();
+        SoundEngine.shimmer(580);
+      });
+
+      const tachoNeedle = document.getElementById('tacho-needle');
+      const rpmReadout = document.getElementById('rpm-readout');
+      const enginePhaseBadge = document.getElementById('engine-phase-badge');
+      const gtChassis = document.getElementById('gt-chassis');
+      const rpmLedBar = document.getElementById('rpm-led-bar');
+
+      const rpmSegs = [];
+      for (let i = 0; i < 18; i++) {
+        const seg = document.createElement('div');
+        seg.className = 'rpm-seg';
+        rpmLedBar.appendChild(seg);
+        rpmSegs.push(seg);
+      }
+
+      const PHASE_STYLES = {
+        IDLE:    { label: 'IDLE • READY', cls: 'nowrap-pill px-2 py-0.5 rounded-full bg-white/10 border border-white/15 font-mono text-[8.5px] font-bold text-zinc-300' },
+        TORQUE:  { label: 'BUILDING TORQUE', cls: 'nowrap-pill px-2 py-0.5 rounded-full bg-limeSignal/20 border border-limeSignal/60 font-mono text-[8.5px] font-bold text-limeSignal' },
+        LOAD:    { label: 'PULLING UNDER LOAD', cls: 'nowrap-pill px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/70 font-mono text-[8.5px] font-bold text-amber-300' },
+        PEAK:    { label: 'PEAK POWER • 6.8K', cls: 'nowrap-pill px-2 py-0.5 rounded-full bg-apexOrange/25 border border-apexOrange font-mono text-[8.5px] font-bold text-apexOrange' },
+        OVERRUN: { label: 'OVERRUN BURBLE', cls: 'nowrap-pill px-2 py-0.5 rounded-full bg-cobaltElec/25 border border-blue-400 font-mono text-[8.5px] font-bold text-blue-300' },
+      };
+
+      function updateTachoUI(currentRpm, phase = 'IDLE') {
+        if (!tachoNeedle || !rpmReadout) return;
+        const norm = Math.max(0, Math.min(1, (currentRpm - 1150) / 5700));
+        const deg = -120 + norm * 238;
+        tachoNeedle.setAttribute('transform', `rotate(${deg.toFixed(1)} 90 82)`);
+        rpmReadout.textContent = `${Math.round(currentRpm).toLocaleString()} RPM`;
+
+        const litCount = Math.max(phase === 'IDLE' ? 2 : 3, Math.round(norm * rpmSegs.length));
+        rpmSegs.forEach((seg, i) => {
+          if (i < litCount) {
+            const col = i >= 14 ? '#FF5C1A' : (i >= 10 ? '#FACC15' : '#C6FF00');
+            seg.style.backgroundColor = col;
+            seg.style.boxShadow = `0 0 8px ${col}`;
+          } else {
+            seg.style.backgroundColor = 'rgba(255,255,255,0.12)';
+            seg.style.boxShadow = 'none';
+          }
+        });
+
+        if (enginePhaseBadge && PHASE_STYLES[phase]) {
+          enginePhaseBadge.textContent = PHASE_STYLES[phase].label;
+          enginePhaseBadge.className = PHASE_STYLES[phase].cls;
+        }
+        if (gtChassis) {
+          gtChassis.classList.toggle('gt-vibrating', phase === 'LOAD' || phase === 'PEAK');
+        }
+      }
+
+      const revBtn = document.getElementById('rev-btn');
+      const revBtnLabel = document.getElementById('rev-btn-label');
+
+      revBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        setPlaying(false);
+        revealScratchCard();
+        revBtnLabel.textContent = 'REVVING 270° TWIN...';
+        SoundEngine.startEngineRev();
+      });
+      const stopRevHandler = () => {
+        revBtnLabel.textContent = 'HOLD TO REV 648CC TWIN';
+        SoundEngine.releaseEngineRev();
+      };
+      revBtn.addEventListener('pointerup', stopRevHandler);
+      revBtn.addEventListener('pointerleave', stopRevHandler);
+      revBtn.addEventListener('pointercancel', stopRevHandler);
+
+      /* ===========================================================
+       * 11. SLIDE 07 — 3D FLIP CARDS
+       * =========================================================== */
+      document.querySelectorAll('[data-flip-card="true"]').forEach((scene) => {
+        scene.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          const inner = scene.querySelector('.flip-card-inner');
+          inner.classList.toggle('is-flipped');
+          SoundEngine.shimmer(500);
+        });
+      });
+
+      /* ===========================================================
+       * 12. SLIDE 08 — GARGANTUA + WHISTLER WAVES x FOURIER FFT
+       * =========================================================== */
+      const cosmicCanvas = document.getElementById('cosmic-canvas');
+      const cosmicCtx = cosmicCanvas.getContext('2d');
+      const cosmicCaptionEl = document.getElementById('cosmic-caption');
+      const fftBadge = document.getElementById('fft-badge');
+      let cosmicMode = 'gargantua';
+      let cosmicPointer = { x: 0.5, y: 0.5, active: false };
+
+      const bhParticles = Array.from({ length: 190 }, () => ({
+        angle: Math.random() * Math.PI * 2,
+        radius: 0.16 + Math.random() * 0.34,
+        speed: 0.008 + Math.random() * 0.018,
+        size: Math.random() * 2 + 1,
+        hue: Math.random() < 0.5 ? '#C6FF00' : '#38BDF8',
+      }));
+
+      cosmicCanvas.addEventListener('pointermove', (e) => {
+        const r = cosmicCanvas.getBoundingClientRect();
+        cosmicPointer.x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        cosmicPointer.y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        cosmicPointer.active = true;
+      });
+      cosmicCanvas.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        setPlaying(false);
+        const r = cosmicCanvas.getBoundingClientRect();
+        cosmicPointer.x = (e.clientX - r.left) / r.width;
+        cosmicPointer.y = (e.clientY - r.top) / r.height;
+        cosmicPointer.active = true;
+      });
+
+      document.querySelectorAll('.cosmic-tab').forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          cosmicMode = tab.dataset.cosmic;
+          document.querySelectorAll('.cosmic-tab').forEach((t) => {
+            t.className = 'cosmic-tab nowrap-pill px-3.5 py-1.5 rounded-xl font-mono text-[10px] font-bold text-zinc-300 transition';
+          });
+          tab.className = cosmicMode === 'gargantua'
+            ? 'cosmic-tab nowrap-pill px-3.5 py-1.5 rounded-xl font-mono text-[10px] font-bold bg-limeSignal text-obsidian transition'
+            : 'cosmic-tab nowrap-pill px-3.5 py-1.5 rounded-xl font-mono text-[10px] font-bold bg-cobaltElec text-white transition';
+          fftBadge.classList.toggle('hidden', cosmicMode !== 'whistler');
+          cosmicCaptionEl.textContent = cosmicMode === 'gargantua'
+            ? 'Touch or drag across the canvas. Turning Schwarzschild black-hole accretion physics into live interactive art — switch to Whistler × FFT to inspect live Fourier dispersion.'
+            : 'Lightning-born whistler waves decoded via Fourier Transforms: high frequencies arrive first, sweeping down the |F(ω)| spectrum. Drag horizontally to shift dispersion.';
+          SoundEngine.shimmer(cosmicMode === 'gargantua' ? 392 : 587);
+        });
+      });
+
+      function animateCosmic(now) {
+        if (currentSlide === 7 && cosmicCanvas.width > 0) {
+          const w = cosmicCanvas.width;
+          const h = cosmicCanvas.height;
+
+          if (cosmicMode === 'gargantua') {
+            cosmicCtx.fillStyle = 'rgba(5, 6, 9, 0.24)';
+            cosmicCtx.fillRect(0, 0, w, h);
+
+            const cx = w * (0.5 + (cosmicPointer.x - 0.5) * 0.14);
+            const cy = h * (0.5 + (cosmicPointer.y - 0.5) * 0.14);
+            const scale = Math.min(w, h);
+
+            // Outer gravitational lensing halo
+            const halo = cosmicCtx.createRadialGradient(cx, cy, scale * 0.1, cx, cy, scale * 0.45);
+            halo.addColorStop(0, 'rgba(45, 91, 255, 0.32)');
+            halo.addColorStop(0.55, 'rgba(198, 255, 0, 0.10)');
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            cosmicCtx.fillStyle = halo;
+            cosmicCtx.beginPath();
+            cosmicCtx.arc(cx, cy, scale * 0.45, 0, Math.PI * 2);
+            cosmicCtx.fill();
+
+            // Accretion disk particles
+            bhParticles.forEach((p) => {
+              p.angle += p.speed * (0.45 / p.radius);
+              const px = cx + Math.cos(p.angle) * (p.radius * scale * 0.92);
+              const py = cy + Math.sin(p.angle) * (p.radius * scale * 0.32);
+              const doppler = Math.cos(p.angle) < 0 ? '#FACC15' : '#38BDF8';
+              cosmicCtx.fillStyle = doppler;
+              cosmicCtx.beginPath();
+              cosmicCtx.arc(px, py, p.size, 0, Math.PI * 2);
+              cosmicCtx.fill();
+            });
+
+            // Event horizon shadow
+            cosmicCtx.fillStyle = '#030305';
+            cosmicCtx.beginPath();
+            cosmicCtx.arc(cx, cy, scale * 0.125, 0, Math.PI * 2);
+            cosmicCtx.fill();
+            cosmicCtx.strokeStyle = 'rgba(255, 180, 70, 0.65)';
+            cosmicCtx.lineWidth = 1.6;
+            cosmicCtx.stroke();
+          } else {
+            // WHISTLER WAVES x FOURIER TRANSFORM DUAL-DOMAIN VISUALIZER
+            cosmicCtx.fillStyle = '#05070E';
+            cosmicCtx.fillRect(0, 0, w, h);
+
+            const tSec = now * 0.001;
+            const splitY = h * 0.52;
+            const dispersion = 0.55 + cosmicPointer.x * 1.1;
+
+            // Grid divider
+            cosmicCtx.strokeStyle = 'rgba(255,255,255,0.09)';
+            cosmicCtx.lineWidth = 1;
+            cosmicCtx.beginPath();
+            cosmicCtx.moveTo(14, splitY);
+            cosmicCtx.lineTo(w - 14, splitY);
+            cosmicCtx.stroke();
+
+            // Top domain: Time-Domain Whistler Chirp x(t)
+            cosmicCtx.fillStyle = '#94A3B8';
+            cosmicCtx.font = '600 9.5px "JetBrains Mono", monospace';
+            cosmicCtx.fillText('TIME DOMAIN • x(t) WHISTLER CHIRP', 14, 22);
+
+            const waveMid = splitY * 0.56;
+            const waveAmp = splitY * 0.28;
+            cosmicCtx.beginPath();
+            for (let x = 14; x < w - 14; x += 2) {
+              const u = (x - 14) / (w - 28);
+              const phase = (26 * dispersion) * Math.pow(1 - u * 0.72, 2) - tSec * 7.5;
+              const env = Math.sin(u * Math.PI);
+              const y = waveMid + Math.sin(phase) * waveAmp * env;
+              if (x === 14) cosmicCtx.moveTo(x, y);
+              else cosmicCtx.lineTo(x, y);
+            }
+            const waveGrad = cosmicCtx.createLinearGradient(14, 0, w - 14, 0);
+            waveGrad.addColorStop(0, '#C6FF00');
+            waveGrad.addColorStop(0.5, '#38BDF8');
+            waveGrad.addColorStop(1, '#C4B5FD');
+            cosmicCtx.strokeStyle = waveGrad;
+            cosmicCtx.lineWidth = 2.2;
+            cosmicCtx.stroke();
+
+            // Bottom domain: Fourier Magnitude Spectrum |F(ω)|
+            const peakNorm = 1 - ((tSec * 0.35 + cosmicPointer.x * 0.4) % 1);
+            const peakKHz = (1.2 + peakNorm * 7.8).toFixed(1);
+            cosmicCtx.fillStyle = '#94A3B8';
+            cosmicCtx.fillText(`FOURIER SPECTRUM • |F(ω)|  f₀ ≈ ${peakKHz} kHz`, 14, splitY + 18);
+
+            const bins = 28;
+            const padX = 16;
+            const usableW = w - padX * 2;
+            const gap = 4;
+            const bw = (usableW - gap * (bins - 1)) / bins;
+            const baseY = h - 16;
+            const maxBarH = h - splitY - 40;
+
+            for (let i = 0; i < bins; i++) {
+              const f = i / (bins - 1);
+              const dist = Math.abs(f - peakNorm);
+              const mag = Math.exp(-(dist * dist) / (0.018 * dispersion)) + 0.14 * Math.exp(-Math.pow(f - peakNorm * 0.55, 2) / 0.03) + 0.05 * Math.sin(tSec * 6 + i);
+              const bh = Math.max(4, Math.min(1, mag) * maxBarH);
+              const bx = padX + i * (bw + gap);
+              const col = dist < 0.12 ? '#C6FF00' : (f > 0.5 ? '#38BDF8' : '#C4B5FD');
+              cosmicCtx.fillStyle = col;
+              cosmicCtx.beginPath();
+              cosmicCtx.roundRect(bx, baseY - bh, bw, bh, 3);
+              cosmicCtx.fill();
+            }
+          }
+        }
+        requestAnimationFrame(animateCosmic);
+      }
+
+      /* ===========================================================
+       * 13. SLIDE 09 — DUALITY SLIDER (100% INLINE SVG ICONS)
+       * =========================================================== */
+      const DUALITY_MODES = {
+        off: [
+          { icon: '<circle cx="12" cy="12" r="9"/><polygon points="12 7 15.5 10 14 14.5 10 14.5 8.5 10 12 7"/>', color: 'text-emerald-400', text: 'Evening football sprints & campus pitch sessions' },
+          { icon: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>', color: 'text-softLav', text: 'Aditya Rikhari & Kalyani (Remix) on wired IEMs' },
+          { icon: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h5l3-7h-4l-2 4H6"/>', color: 'text-apexOrange', text: 'First ride ever on an Apex Grey Continental GT 650' },
+          { icon: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', color: 'text-amber-300', text: 'Live campus concert nights & post-exam chai resets' },
+        ],
+        locked: [
+          { icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>', color: 'text-limeSignal', text: 'SIH 2026 sprints with Team 6_Bytes on N.A.K.S.H.A' },
+          { icon: '<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/>', color: 'text-softLav', text: 'Qiskit quantum & Fourier whistler wave rabbit holes' },
+          { icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>', color: 'text-blue-400', text: 'Raw C++ CUDA kernels & 19.21 ns/op latency benches' },
+          { icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>', color: 'text-apexOrange', text: 'Writing visual deep dives with custom architecture diagrams' },
+        ],
+      };
+
+      const dualityList = document.getElementById('duality-list');
+      const dualitySlider = document.getElementById('duality-slider');
+      const dualityBadge = document.getElementById('duality-badge');
+
+      function renderDuality(val) {
+        const items = [];
+        if (val < 35) {
+          dualityBadge.textContent = 'OFF-DUTY';
+          items.push(...DUALITY_MODES.off);
+        } else if (val > 65) {
+          dualityBadge.textContent = 'LOCKED-IN';
+          items.push(...DUALITY_MODES.locked);
+        } else {
+          dualityBadge.textContent = 'BALANCED';
+          items.push(DUALITY_MODES.off[0], DUALITY_MODES.locked[0], DUALITY_MODES.off[2], DUALITY_MODES.locked[2]);
+        }
+
+        dualityList.innerHTML = items.map((it) => `
+          <div class="p-3 rounded-2xl bg-surface/90 border border-white/12 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center shrink-0 ${it.color}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${it.icon}</svg>
+            </div>
+            <p class="text-[12px] text-zinc-200 leading-snug">${it.text}</p>
+          </div>
+        `).join('');
+      }
+
+      dualitySlider.addEventListener('input', (e) => {
+        e.stopPropagation();
+        setPlaying(false);
+        renderDuality(Number(e.target.value));
+      });
+      renderDuality(50);
+
+      /* ===========================================================
+       * 14. SLIDE 10 — COLLECTOR'S BADGE VAULT
+       * =========================================================== */
+      const BADGES = [
+        { title: 'Sem 3 Flow State', desc: 'Cruised through Sem 3 end-sems cleaner than the first two semesters — Signals & Systems unlocked.' },
+        { title: 'Lossless IEM Purist', desc: 'Curated 2026 around Kalyani (Remix), Aditya Rikhari, and calibrated wired IEM playback.' },
+        { title: '648cc Twin-Cylinder Debut', desc: 'Skipped the starter script completely by making a Royal Enfield Continental GT 650 your first ride.' },
+        { title: 'Fourier Wave Explorer', desc: 'Connected lightning-generated whistler wave dispersion to Fourier transforms and GPU physics.' },
+        { title: 'The Frequency Chaser', desc: 'Your 2026 archetype — equally fluent in signal spectra, audio fidelity, and bare-metal silicon.' },
+      ];
+
+      const badgeTitleEl = document.getElementById('badge-title');
+      const badgeDescEl = document.getElementById('badge-desc');
+      document.querySelectorAll('.badge-item').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          const idx = Number(btn.dataset.badge);
+          document.querySelectorAll('.badge-item').forEach((b, i) => b.classList.toggle('active-badge', i === idx));
+          badgeTitleEl.textContent = BADGES[idx].title;
+          badgeDescEl.textContent = BADGES[idx].desc;
+          SoundEngine.shimmer(460 + idx * 75);
+        });
+      });
+
+      /* ===========================================================
+       * 15. SLIDE 11 — THERMAL RECEIPT STAMP
+       * =========================================================== */
+      const STAMPS = [
+        { text: 'VERIFIED // 2026', cls: 'border-rose-600 text-rose-600' },
+        { text: 'SHIPPED CLEAN', cls: 'border-emerald-700 text-emerald-700' },
+        { text: 'SEM 3 CLEARED', cls: 'border-blue-700 text-blue-700' },
+      ];
+      let stampIdx = 0;
+      const receiptStampEl = document.getElementById('receipt-stamp');
+      document.getElementById('receipt-card').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPlaying(false);
+        stampIdx = (stampIdx + 1) % STAMPS.length;
+        const st = STAMPS[stampIdx];
+        receiptStampEl.textContent = st.text;
+        receiptStampEl.className = `receipt-stamp popping pointer-events-none absolute right-3 bottom-12 px-2.5 py-1 border-2 rounded-md font-mono font-bold text-[10.5px] tracking-wider uppercase ${st.cls}`;
+        SoundEngine.stampThud();
+      });
+
+      /* ===========================================================
+       * 16. SLIDE 12 — NEXT-UP AMBITIONS QUEST BOARD
+       * =========================================================== */
+      const AMBITIONS = [
+        { label: 'GSOC', desc: 'Explore open-source systems & ML organizations through steady upstream contributions.' },
+        { label: 'LFX MENTORSHIP', desc: 'High-signal target — cloud-native, Linux, and core developer infrastructure mentorships.' },
+        { label: 'OPEN SOURCE', desc: 'Keep shipping clean utilities, agent tooling, and real community pull requests.' },
+        { label: 'BUILDER SPIRIT', desc: 'Stay curious, build prototypes fast, and keep craft over noise all year long.' },
+        { label: 'FOOTBALL', desc: 'Keep the pitch sessions, sprints, and team energy alive alongside academics.' },
+        { label: 'TECH WRITING', desc: 'Publish crisp technical deep dives backed by custom Excalidraw-style architecture visuals.' },
+      ];
+
+      const ambitionCounter = document.getElementById('ambition-counter');
+      const ambitionLabel = document.getElementById('ambition-label');
+      const ambitionDesc = document.getElementById('ambition-desc');
+
+      document.querySelectorAll('.ambition-tile').forEach((tile) => {
+        tile.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setPlaying(false);
+          const idx = Number(tile.dataset.ambition);
+          tile.classList.toggle('locked-in');
+          const armed = document.querySelectorAll('.ambition-tile.locked-in').length;
+          ambitionCounter.textContent = `${armed} / 6 ARMED`;
+          ambitionLabel.textContent = AMBITIONS[idx].label;
+          ambitionDesc.textContent = AMBITIONS[idx].desc;
+          SoundEngine.shimmer(tile.classList.contains('locked-in') ? 620 : 340);
+        });
+      });
+
+      /* ===========================================================
+       * 17. SLIDE 13 — SHARE STUDIO & HIGH-DPI MULTI-FORMAT EXPORT
+       * =========================================================== */
+      const PALETTES = {
+        signal: { bg: '#09090B', surface: '#14141A', c1: '#C6FF00', c2: '#FF5C1A', c3: '#C4B5FD', c4: '#2D5BFF', inkDark: '#09090B', inkLight: '#FFFFFF' },
+        acid:   { bg: '#070B08', surface: '#111A14', c1: '#A3E635', c2: '#22D3EE', c3: '#F472B6', c4: '#4F46E5', inkDark: '#070B08', inkLight: '#FFFFFF' },
+        copper: { bg: '#0B0908', surface: '#1A1412', c1: '#FB923C', c2: '#FACC15', c3: '#FDBA74', c4: '#E11D48', inkDark: '#0B0908', inkLight: '#FFFFFF' },
+        ultra:  { bg: '#090710', surface: '#161224', c1: '#C084FC', c2: '#38BDF8', c3: '#F472B6', c4: '#6366F1', inkDark: '#090710', inkLight: '#FFFFFF' },
+      };
+
+      const MONTHLY_ACTIVITY = [
+        { m: 'J', v: 0.65 }, { m: 'F', v: 0.50 }, { m: 'M', v: 0.78 }, { m: 'A', v: 0.56 },
+        { m: 'M', v: 0.88 }, { m: 'J', v: 0.92 }, { m: 'J', v: 0.96 }, { m: 'A', v: 0.85 },
+        { m: 'S', v: 1.00 }, { m: 'O', v: 0.94 }, { m: 'N', v: 0.80 }, { m: 'D', v: 0.90 },
+      ];
+
+      let currentCardStyle = 'bento';
+      let currentPaletteKey = 'signal';
+      let currentExportFormat = 'story';
+
+      const shareCanvas = document.getElementById('share-preview-canvas');
+      const modalCanvas = document.getElementById('modal-export-canvas');
+
+      function drawFittedText(c, text, x, y, maxW, fontSpec, color, align = 'left') {
+        c.save();
+        c.fillStyle = color;
+        c.textAlign = align;
+        let match = fontSpec.match(/(\d+(?:\.\d+)?)px/);
+        let size = match ? parseFloat(match[1]) : 28;
+        c.font = fontSpec;
+        while (c.measureText(text).width > maxW && size > 12) {
+          size -= 1.5;
+          c.font = fontSpec.replace(/(\d+(?:\.\d+)?)px/, `${size}px`);
+        }
+        c.fillText(text, x, y);
+        c.restore();
+      }
+
+      function drawCardBody(c, x, y, w, h, style, pal) {
+        c.save();
+        // Outer card container
+        c.fillStyle = style === 'og' ? '#12131A' : pal.bg;
+        c.beginPath();
+        c.roundRect(x, y, w, h, 36);
+        c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.16)';
+        c.lineWidth = 3;
+        c.stroke();
+
+        const pad = Math.round(w * 0.068);
+        const ix = x + pad;
+        const iw = w - pad * 2;
+        let cy = y + pad;
+
+        // Header Row: Monogram Badge + Name
+        const badgeSz = Math.round(h * 0.068);
+        c.fillStyle = pal.c1;
+        c.beginPath();
+        c.roundRect(ix, cy, badgeSz, badgeSz, 18);
+        c.fill();
+        drawFittedText(c, 'AB', ix + badgeSz / 2, cy + badgeSz * 0.67, badgeSz * 0.8, `700 ${Math.round(badgeSz * 0.44)}px "Space Grotesk", sans-serif`, pal.inkDark, 'center');
+
+        drawFittedText(c, 'My 2026 Wrapped', ix + badgeSz + 22, cy + badgeSz * 0.48, iw - badgeSz - 24, `700 ${Math.round(h * 0.036)}px "Space Grotesk", sans-serif`, '#FFFFFF');
+        drawFittedText(c, '@AmanBanik  •  THE FREQUENCY CHASER', ix + badgeSz + 22, cy + badgeSz * 0.84, iw - badgeSz - 24, `600 ${Math.round(h * 0.0155)}px "JetBrains Mono", monospace`, '#A1A1AA');
+
+        cy += badgeSz + Math.round(h * 0.03);
+
+        if (style === 'bento') {
+          // 2x2 High-Contrast Neo-Bento Tiles
+          const gap = Math.round(w * 0.028);
+          const tw = (iw - gap) / 2;
+          const th = Math.round(h * 0.215);
+
+          const tiles = [
+            { bg: pal.c1, fg: pal.inkDark, k: 'PLOT OF THE YEAR', v: 'SIH 2026', s1: 'Team 6_Bytes', s2: 'N.A.K.S.H.A Platform' },
+            { bg: pal.c2, fg: pal.inkDark, k: 'CORE MEMORY', v: 'GT 650', s1: 'Apex Grey Debut', s2: 'May 2026 • First Ride' },
+            { bg: pal.c3, fg: pal.inkDark, k: 'COLLEGE ARC', v: 'Sem 2 → 3', s1: 'BE + Signals & Sys', s2: 'End-sems cleared' },
+            { bg: pal.c4, fg: pal.inkLight, k: 'IMPACT & CRAFT', v: '71% P@100', s1: 'FlyRank AI • CUDA', s2: '19.21 ns/op Bench' },
+          ];
+
+          tiles.forEach((t, i) => {
+            const tx = ix + (i % 2) * (tw + gap);
+            const ty = cy + Math.floor(i / 2) * (th + gap);
+            c.fillStyle = t.bg;
+            c.beginPath();
+            c.roundRect(tx, ty, tw, th, 28);
+            c.fill();
+            drawFittedText(c, t.k, tx + 24, ty + 38, tw - 44, `700 ${Math.round(h * 0.013)}px "JetBrains Mono", monospace`, t.fg);
+            drawFittedText(c, t.v, tx + 24, ty + th * 0.50, tw - 44, `700 ${Math.round(h * 0.038)}px "Space Grotesk", sans-serif`, t.fg);
+            drawFittedText(c, t.s1, tx + 24, ty + th * 0.72, tw - 44, `700 ${Math.round(h * 0.017)}px "Plus Jakarta Sans", sans-serif`, t.fg);
+            drawFittedText(c, t.s2, tx + 24, ty + th * 0.87, tw - 44, `500 ${Math.round(h * 0.014)}px "JetBrains Mono", monospace`, t.fg);
+          });
+
+          cy += th * 2 + gap + Math.round(h * 0.032);
+        } else if (style === 'poster') {
+          // Editorial Typographic Poster Hero Block
+          const ph = Math.round(h * 0.44);
+          const pGrad = c.createLinearGradient(ix, cy, ix + iw, cy + ph);
+          pGrad.addColorStop(0, pal.surface);
+          pGrad.addColorStop(1, '#1C1C26');
+          c.fillStyle = pGrad;
+          c.beginPath();
+          c.roundRect(ix, cy, iw, ph, 28);
+          c.fill();
+          c.strokeStyle = pal.c1;
+          c.lineWidth = 3;
+          c.stroke();
+
+          drawFittedText(c, '2026 FULL-YEAR EDITION', ix + 30, cy + 48, iw - 60, `700 ${Math.round(h * 0.015)}px "JetBrains Mono", monospace`, pal.c1);
+          drawFittedText(c, 'BUILT IN', ix + 30, cy + ph * 0.34, iw - 60, `700 ${Math.round(h * 0.062)}px "Space Grotesk", sans-serif`, '#FFFFFF');
+          drawFittedText(c, 'FLOW STATE.', ix + 30, cy + ph * 0.56, iw - 60, `700 ${Math.round(h * 0.062)}px "Space Grotesk", sans-serif`, pal.c1);
+
+          drawFittedText(c, 'SIH Team 6_Bytes • FlyRank AI 71% P@100', ix + 30, cy + ph * 0.74, iw - 60, `600 ${Math.round(h * 0.019)}px "Plus Jakarta Sans", sans-serif`, '#E4E4E7');
+          drawFittedText(c, 'GT 650 Debut • CUDA C++ • Kalyani (Remix)', ix + 30, cy + ph * 0.86, iw - 60, `500 ${Math.round(h * 0.016)}px "JetBrains Mono", monospace`, pal.c3);
+
+          cy += ph + Math.round(h * 0.032);
+        } else {
+          // OG Dark Glass Grid Style
+          const gap = Math.round(w * 0.025);
+          const tw = (iw - gap) / 2;
+          const th = Math.round(h * 0.135);
+          const rows = [
+            { dot: pal.c1, k: 'Plot of the Year', v: 'SIH • 6_Bytes' },
+            { dot: pal.c2, k: 'Core Memory', v: 'GT 650 Grey' },
+            { dot: pal.c3, k: 'Top Track', v: 'Kalyani Remix' },
+            { dot: pal.c4, k: 'ML Precision', v: '71% P@100' },
+            { dot: pal.c1, k: 'Sem 3 Status', v: 'Cleared + S&S' },
+            { dot: pal.c2, k: 'Next Focus', v: 'LFX & OSS' },
+          ];
+          rows.forEach((r, i) => {
+            const rx = ix + (i % 2) * (tw + gap);
+            const ry = cy + Math.floor(i / 2) * (th + gap);
+            c.fillStyle = 'rgba(255,255,255,0.04)';
+            c.beginPath();
+            c.roundRect(rx, ry, tw, th, 20);
+            c.fill();
+            c.strokeStyle = 'rgba(255,255,255,0.12)';
+            c.lineWidth = 2;
+            c.stroke();
+
+            c.fillStyle = r.dot;
+            c.beginPath();
+            c.arc(rx + 24, ry + 34, 6, 0, Math.PI * 2);
+            c.fill();
+            drawFittedText(c, r.k, rx + 40, ry + 40, tw - 54, `500 ${Math.round(h * 0.015)}px "Plus Jakarta Sans", sans-serif`, '#A1A1AA');
+            drawFittedText(c, r.v, rx + 22, ry + th * 0.76, tw - 42, `700 ${Math.round(h * 0.025)}px "Space Grotesk", sans-serif`, '#FFFFFF');
+          });
+          cy += th * 3 + gap * 2 + Math.round(h * 0.028);
+        }
+
+        // Grounded 12-Month Momentum Bar Strip (J F M A M J J A S O N D)
+        const stripH = Math.round(h * 0.14);
+        c.fillStyle = pal.surface;
+        c.beginPath();
+        c.roundRect(ix, cy, iw, stripH, 24);
+        c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.1)';
+        c.lineWidth = 2;
+        c.stroke();
+
+        drawFittedText(c, '2026 MOMENTUM • JAN — DEC', ix + 24, cy + 32, iw - 48, `700 ${Math.round(h * 0.0135)}px "JetBrains Mono", monospace`, '#A1A1AA');
+
+        const barAreaX = ix + 24;
+        const barAreaW = iw - 48;
+        const barGap = 10;
+        const bw = (barAreaW - barGap * 11) / 12;
+        const maxBh = stripH - 72;
+        const baseBarY = cy + stripH - 28;
+
+        MONTHLY_ACTIVITY.forEach((item, i) => {
+          const bh = Math.max(10, item.v * maxBh);
+          const bx = barAreaX + i * (bw + barGap);
+          c.fillStyle = i === 8 ? pal.c1 : (i === 4 ? pal.c2 : (i === 11 ? pal.c3 : 'rgba(198,255,0,0.45)'));
+          c.beginPath();
+          c.roundRect(bx, baseBarY - bh, bw, bh, 6);
+          c.fill();
+          drawFittedText(c, item.m, bx + bw / 2, cy + stripH - 9, bw + 6, `700 ${Math.round(h * 0.0125)}px "JetBrains Mono", monospace`, '#A1A1AA', 'center');
+        });
+
+        cy += stripH + Math.round(h * 0.024);
+
+        // Bottom Next Targets Pill + Footer
+        const pillH = Math.round(h * 0.056);
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.roundRect(ix, cy, iw, pillH, 18);
+        c.stroke();
+        drawFittedText(c, 'NEXT TARGETS', ix + 22, cy + pillH * 0.62, iw * 0.35, `600 ${Math.round(h * 0.0135)}px "JetBrains Mono", monospace`, '#A1A1AA');
+        drawFittedText(c, 'LFX • GSoC • OSS • Football', ix + iw - 22, cy + pillH * 0.63, iw * 0.58, `700 ${Math.round(h * 0.017)}px "Space Grotesk", sans-serif`, pal.c1, 'right');
+
+        drawFittedText(c, 'GEMINI WRAPPED // 2026', ix, y + h - 28, iw * 0.55, `600 ${Math.round(h * 0.0135)}px "JetBrains Mono", monospace`, '#71717A');
+        drawFittedText(c, 'AMAN BANIK', ix + iw, y + h - 28, iw * 0.4, `700 ${Math.round(h * 0.0135)}px "JetBrains Mono", monospace`, '#E4E4E7', 'right');
+        c.restore();
+      }
+
+      function renderShareCard(targetCanvas, style, paletteKey, format) {
+        const pal = PALETTES[paletteKey] || PALETTES.signal;
+        const dims = {
+          story: { w: 1080, h: 1920 },
+          feed:  { w: 1080, h: 1350 },
+          wide:  { w: 1440, h: 1080 },
+        }[format] || { w: 1080, h: 1920 };
+
+        targetCanvas.width = dims.w;
+        targetCanvas.height = dims.h;
+        const c = targetCanvas.getContext('2d');
+
+        // Background
+        c.fillStyle = pal.bg;
+        c.fillRect(0, 0, dims.w, dims.h);
+
+        // Ambient glow
+        const g1 = c.createRadialGradient(dims.w * 0.2, dims.h * 0.15, 20, dims.w * 0.2, dims.h * 0.15, dims.w * 0.75);
+        g1.addColorStop(0, pal.c1 + '22');
+        g1.addColorStop(1, 'transparent');
+        c.fillStyle = g1;
+        c.fillRect(0, 0, dims.w, dims.h);
+
+        if (format === 'wide') {
+          // Architectural Giant Outlined "2026" behind centered card
+          c.save();
+          c.font = '700 470px "Space Grotesk", sans-serif';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.strokeStyle = 'rgba(255,255,255,0.09)';
+          c.lineWidth = 4;
+          c.strokeText('2026', dims.w / 2, dims.h / 2 + 12);
+          c.restore();
+
+          const cardW = 680;
+          const cardH = 980;
+          drawCardBody(c, (dims.w - cardW) / 2, (dims.h - cardH) / 2, cardW, cardH, style, pal);
+        } else if (format === 'feed') {
+          drawCardBody(c, 36, 36, dims.w - 72, dims.h - 72, style, pal);
+        } else {
+          drawCardBody(c, 48, 80, dims.w - 96, dims.h - 160, style, pal);
+        }
+      }
+
+      document.querySelectorAll('.style-pill').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentCardStyle = btn.dataset.style;
+          document.querySelectorAll('.style-pill').forEach((b) => {
+            b.className = b.dataset.style === currentCardStyle
+              ? 'style-pill nowrap-pill px-2 py-1 rounded-lg font-mono text-[9px] font-bold bg-limeSignal text-obsidian transition'
+              : 'style-pill nowrap-pill px-2 py-1 rounded-lg font-mono text-[9px] font-bold text-zinc-300 transition';
+          });
+          renderShareCard(shareCanvas, currentCardStyle, currentPaletteKey, 'story');
+          SoundEngine.shimmer(480);
+        });
+      });
+
+      document.querySelectorAll('.palette-pill').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentPaletteKey = btn.dataset.palette;
+          document.querySelectorAll('.palette-pill').forEach((b) => {
+            b.className = b.dataset.palette === currentPaletteKey
+              ? 'palette-pill nowrap-pill py-1 rounded-lg font-mono text-[8.5px] font-bold bg-limeSignal/15 border border-limeSignal text-limeSignal transition'
+              : 'palette-pill nowrap-pill py-1 rounded-lg font-mono text-[8.5px] font-bold bg-surface border border-white/12 text-zinc-300 transition';
+          });
+          renderShareCard(shareCanvas, currentCardStyle, currentPaletteKey, 'story');
+          SoundEngine.shimmer(540);
+        });
+      });
+
+      /* Save Image Modal Controls */
+      const saveModal = document.getElementById('save-modal');
+      const formatHint = document.getElementById('format-hint');
+      const downloadPngBtn = document.getElementById('download-png-btn');
+
+      const FORMAT_HINTS = {
+        story: { hint: 'Best for Instagram, WhatsApp & X vertical stories.', btn: 'Download story image' },
+        feed:  { hint: 'Optimized 4:5 portrait ratio for LinkedIn & Instagram feeds.', btn: 'Download feed image' },
+        wide:  { hint: 'Wide 4:3 showcase with architectural "2026" backdrop for X & LinkedIn.', btn: 'Download wide image' },
+      };
+
+      function setExportFormat(fmt) {
+        currentExportFormat = fmt;
+        document.querySelectorAll('.format-card').forEach((card) => {
+          const active = card.dataset.format === fmt;
+          card.className = active
+            ? 'format-card p-2.5 rounded-2xl bg-obsidian text-white border border-obsidian text-center transition'
+            : 'format-card p-2.5 rounded-2xl bg-white text-obsidian border border-zinc-300 text-center transition';
+        });
+        formatHint.textContent = FORMAT_HINTS[fmt].hint;
+        downloadPngBtn.textContent = FORMAT_HINTS[fmt].btn;
+        renderShareCard(modalCanvas, currentCardStyle, currentPaletteKey, currentExportFormat);
+      }
+
+      document.getElementById('open-save-modal-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        saveModal.classList.remove('hidden');
+        setExportFormat(currentExportFormat);
+      });
+      document.getElementById('close-save-modal').addEventListener('click', () => saveModal.classList.add('hidden'));
+
+      document.querySelectorAll('.format-card').forEach((card) => {
+        card.addEventListener('click', () => setExportFormat(card.dataset.format));
+      });
+
+      downloadPngBtn.addEventListener('click', () => {
+        renderShareCard(modalCanvas, currentCardStyle, currentPaletteKey, currentExportFormat);
+        const filename = `aman-banik-2026-wrapped-${currentCardStyle}-${currentExportFormat}.png`;
+        if (modalCanvas.toBlob) {
+          modalCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast(`Saved ${filename}`);
+          }, 'image/png');
+        } else {
+          const a = document.createElement('a');
+          a.href = modalCanvas.toDataURL('image/png');
+          a.download = filename;
+          a.click();
+          showToast(`Saved ${filename}`);
+        }
+      });
+
+      const imgPreviewModal = document.getElementById('img-preview-modal');
+      const renderedPngImg = document.getElementById('rendered-png-img');
+      document.getElementById('open-fullscreen-img-btn').addEventListener('click', () => {
+        renderShareCard(modalCanvas, currentCardStyle, currentPaletteKey, currentExportFormat);
+        renderedPngImg.src = modalCanvas.toDataURL('image/png');
+        imgPreviewModal.classList.remove('hidden');
+      });
+      document.getElementById('close-img-preview').addEventListener('click', () => imgPreviewModal.classList.add('hidden'));
+
+      /* ===========================================================
+       * 18. COPY CAPTION & UPGRADED VIRAL "MAKE YOUR OWN" PROMPT
+       * =========================================================== */
+      const LINKEDIN_CAPTION = `Wrapped 2026 — built as an interactive 9:16 story player in Gemini Canvas.\n\nHighlights from Jan–Dec 2026:\n• Sem 2 → Sem 3 lock-in (Basic Electronics to Signals & Systems)\n• SIH 2026 Plot Arc with Team 6_Bytes (N.A.K.S.H.A)\n• First ML Internship at FlyRank AI (71% Precision@100 across 75K pages)\n• Raw C++/Python CUDA lab, Agentic swarms & Fourier whistler wave sims\n• Core Memory: First motorcycle ride ever on an Apex Grey GT 650\n\nNext up: LFX, GSoC, Open Source, Football & Visual Tech Writing.\n\nWant to generate your own interactive 2026 Wrapped from your Gemini history? Drop a comment or grab the prompt inside!`;
+
+      const VIRAL_GEMINI_PROMPT = `Build my personal interactive, Spotify/YouTube-style 2026 Gemini Wrapped as a single self-contained HTML file (HTML + Tailwind CDN + Google Fonts + inline JS) grounded strictly in my real conversation history and memory from 2026 up to today.
+
+NON-NEGOTIABLE RULES:
+1. 100% Grounded & Public-Safe: Use ONLY verified facts, milestones, music taste, inside jokes, study/work arcs, hobbies, and projects from my history. NEVER invent numbers, fake stats, or expose anything private/sensitive.
+2. Authentic Life + Craft Balance (Variable 10–15 Slides): Adapt slide count to my actual year so it feels like a story—never a dry resume. Include:
+   - Hero Intro + Animated Year Momentum Curve (clickable milestones)
+   - Soundtrack & Vibe (my real top tracks/artists + live audio visualizer)
+   - Personality DNA (2x2 Neo-Bento trait matrix with tap-to-inspect details)
+   - Plot of the Year Centerpiece (interactive multi-step highlight of my biggest arc)
+   - Core Memory / Plot Twist (metallic scratch-off canvas reveal + custom interactive trigger)
+   - 3D Flip Cards for standout builds/chapters + a live interactive Canvas sandbox themed to my interests
+   - Off-Duty vs. Locked-In Duality Slider (smoothly blending personal life & focus mode)
+   - Collector's Vault (4–5 sculpted inline SVG badges; ZERO OS emojis anywhere)
+   - Serrated Tap-to-Stamp Thermal Receipt logging my year chronologically with multiply ink stamps
+   - Next-Chapter Ambitions Quest Board (clickable targets without rigid year lock-ins)
+   - Multi-Format Share Studio: 3 card styles (Bento, Poster, OG Glass) × 4 colorways + Save Image modal exporting crisp high-DPI PNGs in Story (9:16), Feed (4:5), and Wide (4:3 with architectural "2026" backdrop), plus a mobile long-press preview modal.
+3. Persona-Coded Design & Anti-Clipping Polish:
+   - Derive a signature Neo-Bento color palette, typography pairing, and archetype title from my actual persona.
+   - Add a giant outlined architectural "2026" watermark on wide desktop viewports (>= 720px) behind the centered 9:16 story shell, with external desktop ← / → arrows.
+   - Enforce a mobile top-left safe zone (padding-left: 60px on <= 540px), white-space: nowrap on all pills/badges, and an auto-fitting drawFittedText() helper on all PNG exports so zero text ever clips.
+4. Connected Web Audio Engine (Zero External URLs):
+   - Synthesize 3–5 seamless procedural ambient/lo-fi/synth tracks via Web Audio API (with stereo reverb/delay + optional local MP3 upload) plus subtle UI chimes and stamp thuds. Start playback cleanly on the first "Start Experience" tap.
+5. Bulletproof Execution:
+   - Single runnable HTML file for Gemini Canvas Preview, zero alert()/confirm(), full tap/swipe/keyboard navigation, and clean window.onload initialization.`;
+
+      document.getElementById('viral-prompt-textarea').value = VIRAL_GEMINI_PROMPT;
+
+      document.getElementById('copy-caption-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        copyTextSafe(LINKEDIN_CAPTION, 'LinkedIn / X Caption Copied!');
+      });
+
+      document.getElementById('copy-prompt-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        copyTextSafe(VIRAL_GEMINI_PROMPT, 'Viral "Make Your Own" Prompt Copied!');
+      });
+
+      const promptModal = document.getElementById('prompt-modal');
+      document.getElementById('view-prompt-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        promptModal.classList.remove('hidden');
+      });
+      document.getElementById('close-prompt-modal').addEventListener('click', () => promptModal.classList.add('hidden'));
+      document.getElementById('modal-copy-prompt-btn').addEventListener('click', () => {
+        copyTextSafe(VIRAL_GEMINI_PROMPT, 'Prompt Copied to Clipboard!');
+      });
+
+      /* ===========================================================
+       * 19. RESPONSIVE CANVAS RESIZING & BOOTSTRAP
+       * =========================================================== */
+      function resizeAllCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        [heroCanvas, vizCanvas, cosmicCanvas].forEach((cv) => {
+          if (!cv) return;
+          const r = cv.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            cv.width = Math.round(r.width * dpr);
+            cv.height = Math.round(r.height * dpr);
+            cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+            // Keep drawing coordinates in CSS pixels
+            cv.width = Math.round(r.width);
+            cv.height = Math.round(r.height);
+          }
+        });
+        if (!scratchRevealed && currentSlide === 5) {
+          initScratchCanvas();
+        }
+      }
+
+      window.addEventListener('resize', resizeAllCanvases);
+
+      window.onload = function () {
+        resizeAllCanvases();
+        setArcNode(0, false);
+        updateTachoUI(1150, 'IDLE');
+        syncAudioUI();
+        goToSlide(0, false);
+        renderShareCard(shareCanvas, currentCardStyle, currentPaletteKey, 'story');
+
+        requestAnimationFrame(tickStory);
+        requestAnimationFrame(animateHeroStars);
+        requestAnimationFrame(animateAudioViz);
+        requestAnimationFrame(animateCosmic);
+      };
+    })();
+  </script>
+</body>
+</html>
